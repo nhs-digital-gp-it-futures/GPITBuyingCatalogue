@@ -7,6 +7,10 @@ resource "azurerm_monitor_diagnostic_setting" "keyvault_diagnostic" {
     category_group = "allLogs"
   }
 
+    enabled_log {
+    category_group = "audit"
+  }
+
   enabled_metric {
     category = "AllMetrics"
   }
@@ -19,6 +23,10 @@ resource "azurerm_monitor_diagnostic_setting" "core_keyvault" {
 
   enabled_log {
     category_group = "allLogs"
+  }
+
+  enabled_log {
+    category_group = "audit"
   }
 
   enabled_metric {
