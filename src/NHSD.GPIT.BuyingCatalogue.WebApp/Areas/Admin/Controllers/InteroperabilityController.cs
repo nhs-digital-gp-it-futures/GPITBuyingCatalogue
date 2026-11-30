@@ -14,7 +14,7 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.Areas.Admin.Controllers
 {
     [Authorize(Policy = "ManageCatalogueSolutions")]
     [Area("Admin")]
-    [Route("admin/catalogue-solutions/manage/{solutionType}/{solutionId}/interoperability")]
+    [Route("admin/catalogue-solutions/manage/{solutionType}/{solutionId}/integrations")]
     public sealed class InteroperabilityController(
         ISolutionsService solutionsService,
         IInteroperabilityService interoperabilityService,
