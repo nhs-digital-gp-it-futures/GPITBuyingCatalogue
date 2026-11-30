@@ -57,7 +57,7 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.UnitTests.Areas.Admin.Controllers
             var actual = (await controller.Interoperability(SolutionType.GPIT, catalogueItem.Id)).As<ViewResult>();
 
             await mockService.Received().GetSolutionThin(catalogueItem.Id);
-            actual.ViewName.Should().BeNull();
+            actual.ViewName.Should().Be("Integrations");
             actual.Model.Should().BeEquivalentTo(
                 new InteroperabilityModel(catalogueItem)
                 {

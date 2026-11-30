@@ -42,7 +42,7 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.Areas.Admin.Controllers
                     new { solutionType, solutionId }),
             };
 
-            return View(model);
+            return View("Integrations", model);
         }
 
         [HttpPost]
