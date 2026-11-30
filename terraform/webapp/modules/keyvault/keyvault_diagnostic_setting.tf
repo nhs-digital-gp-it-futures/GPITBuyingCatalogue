@@ -7,7 +7,7 @@ resource "azurerm_monitor_diagnostic_setting" "keyvault_diagnostic" {
     category_group = "allLogs"
   }
 
-    enabled_log {
+  enabled_log {
     category_group = "audit"
   }
 
