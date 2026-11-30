@@ -114,7 +114,7 @@
                 @if (Model.SolutionSections.Integrations != SolutionSectionRequirement.NotApplicable)
                 {
                     <nhs-table-row-container>
-                        <nhs-table-cell>Interoperability</nhs-table-cell>
+                        <nhs-table-cell>Integrations</nhs-table-cell>
                         <nhs-table-cell>@(Model.SolutionSections.Integrations == SolutionSectionRequirement.Mandatory ? "Yes" : "No")</nhs-table-cell>
                         <nhs-table-cell>
                             <nhs-tag status-enum="@Model.InteroperabilityStatus" />
