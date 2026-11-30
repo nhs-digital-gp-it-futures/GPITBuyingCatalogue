@@ -1,7 +1,7 @@
 @model NHSD.GPIT.BuyingCatalogue.UI.Components.Views.Shared.Components.AddOrChange.AddOrChangeModel
 
 @{
-    var iconUrl = Model.IsChange ? "/images/fa-pen-to-square.svg" : "/images/plus-icon.svg";
+    var iconUrl = Model.IsChange ? "/images/fa-pen-to-square.svg" : "/images/Add-icon.png";
 
     var verb = string.IsNullOrEmpty(Model.CustomVerb) ? (Model.IsChange ? "Change" : "Add") : Model.CustomVerb;
 }
