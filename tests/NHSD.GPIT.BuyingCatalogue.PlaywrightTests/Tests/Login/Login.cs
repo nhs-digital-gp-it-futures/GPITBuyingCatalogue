@@ -1,4 +1,5 @@
-﻿using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Infrastructure;
+﻿using Microsoft.Playwright;
+using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Infrastructure;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.TestData.Builders;
 using Xunit.Abstractions;
 
@@ -6,18 +7,99 @@ namespace NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Tests.Login;
 
 public class LoginTests : BaseTest
 {
+    private IFrameLocator RecaptchaFrame => Page.FrameLocator("iframe[title='reCAPTCHA']");
+    private ILocator RecaptchaCheckbox => RecaptchaFrame.Locator("#recaptcha-anchor");
+    private ILocator OrganisationInput => Page.Locator("input[role='combobox']:visible");
+    private ILocator SuggestionsList => Page.Locator("ul[role='listbox']:visible");
+
     public LoginTests(TestServerFixture fixture, ITestOutputHelper output)
         : base(fixture, output)
     {
     }
+    
+    [Fact]
+    public async Task AdminCreateNewUser()
+    {
+        //await orderPages.LoginAsync();
+        await Page.GotoAsync(Fixture.BaseUrl);
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Log in" }).ClickAsync();
+
+        await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        Assert.Contains("login", Page.Url.ToLower());
+
+        await Page.GetByLabel("Email").FillAsync("bobsmith@email.com");
+        await Page.GetByLabel("Password").FillAsync("Pass123$");
+        await CompleteRecaptchaAsync();
+
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Log in" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Buying Catalogue admin" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Manage all users" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Manage users" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Add a new user" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Add user" }).IsVisibleAsync());
+        await SelectOrganisationAsync("NHS HUMBER AND NORTH YORKSHIRE INTEGRATED CARE BOARD");
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "First name" }).FillAsync("first name");
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Last name" }).FillAsync("last name");
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Email address" }).FillAsync("firstname_lastname@nhs.net");
+        await Page.GetByRole(AriaRole.Radio, new() { Name = "Buyer" }).CheckAsync();
+        await Page.GetByRole(AriaRole.Radio, new() { Name = "Active", Exact = true }).CheckAsync();
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Save and continue" }).ClickAsync();
+    }
+    //Accessability tests
 
     [Fact]
-    [Trait("Category", Categories.Smoke)]
-    public async Task UserCanLoginSuccessfully()
+    public async Task SupplierIntegrationsMissingFormLabel()
     {
-        var data = new OrderTestDataBuilder()
-            .Build();
+        //await orderPages.LoginAsync();
+        await Page.GotoAsync(Fixture.BaseUrl);
 
-        await OrderPages.LoginAsync();
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Log in" }).ClickAsync();
+
+        await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        Assert.Contains("login", Page.Url.ToLower());
+
+        await Page.GetByLabel("Email").FillAsync("bobsmith@email.com");
+        await Page.GetByLabel("Password").FillAsync("Pass123$");
+        await CompleteRecaptchaAsync();
+
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Log in" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Buying Catalogue admin" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Manage catalogue solutions" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Manage catalogue solutions" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Row, new() { Name = "AccuRx" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "AccuRx" }).IsVisibleAsync());
+        await Page.GetByRole(AriaRole.Row, new() { Name = "Interoperability" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Interoperability" }).IsVisibleAsync());
+        //Run accessibility scan
+    }
+
+    //25448 - Catalogue Solutions - Missing form labels - Accessibility
+    private async Task CompleteRecaptchaAsync()
+    {
+        await RecaptchaCheckbox.WaitForAsync(new() { State = WaitForSelectorState.Visible });
+        await RecaptchaCheckbox.ClickAsync();
+
+        // Wait for the checkbox to be checked before continuing
+        await Page.FrameLocator("iframe[title='reCAPTCHA']")
+            .Locator("#recaptcha-anchor[aria-checked='true']")
+            .WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 10000 });
+    }
+
+    private async Task SelectOrganisationAsync(string organisationName)
+    {
+        await OrganisationInput.WaitForAsync(new() { State = WaitForSelectorState.Visible });
+        await OrganisationInput.ClickAsync();
+        await OrganisationInput.FillAsync(string.Empty);
+        await OrganisationInput.PressSequentiallyAsync(organisationName);
+
+        await SuggestionsList.WaitForAsync(new() { State = WaitForSelectorState.Visible });
+        await SuggestionsList.GetByText(organisationName, new() { Exact = true }).ClickAsync();
     }
 }
