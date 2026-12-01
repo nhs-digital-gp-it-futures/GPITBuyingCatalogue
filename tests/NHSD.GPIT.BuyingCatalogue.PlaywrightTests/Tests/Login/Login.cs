@@ -1,5 +1,6 @@
 ﻿using Microsoft.Playwright;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Infrastructure;
+using static Microsoft.Playwright.Assertions;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.TestData.Builders;
 using Xunit.Abstractions;
 
@@ -50,11 +51,11 @@ public class LoginTests : BaseTest
         await Page.GetByRole(AriaRole.Button, new() { Name = "Save and continue" }).ClickAsync();
     }
     //Accessability tests
+    //25448 - Catalogue Solutions - Missing form labels - Accessibility
 
     [Fact]
     public async Task SupplierIntegrationsMissingFormLabel()
     {
-        //await orderPages.LoginAsync();
         await Page.GotoAsync(Fixture.BaseUrl);
 
         await Page.GetByRole(AriaRole.Link, new() { Name = "Log in" }).ClickAsync();
@@ -80,7 +81,58 @@ public class LoginTests : BaseTest
         //Run accessibility scan
     }
 
-    //25448 - Catalogue Solutions - Missing form labels - Accessibility
+    //24471 - Interoperability solutions page - Accessibility
+
+    [Fact]
+    public async Task InteroperabilitySolutionPageHeadingChange()
+    {
+        //await orderPages.LoginAsync();
+        await Page.GotoAsync(Fixture.BaseUrl);
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Catalogue solutions", Exact = true }).ClickAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Catalogue solutions", Level = 1 })).ToBeVisibleAsync();
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "AccuRx", Exact = true }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Summary" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Interoperability", Exact = true }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Interoperability" }).IsVisibleAsync());
+        //The "NHS assured integrations" heading is changed from an H3 element to an H2 element.
+        //The "Supplier asserted integrations" heading is changed from an H3 element to an H2 element.
+    }
+
+    //25516 - Catalogue Solutions - Associated services (Accessibility)
+
+    [Fact]
+    public async Task CatalogueSolutionsManageAssociatedServicePage()
+    {
+        await Page.GotoAsync(Fixture.BaseUrl);
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Log in" }).ClickAsync();
+
+        await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        Assert.Contains("login", Page.Url.ToLower());
+
+        await Page.GetByLabel("Email").FillAsync("bobsmith@email.com");
+        await Page.GetByLabel("Password").FillAsync("Pass123$");
+        await CompleteRecaptchaAsync();
+
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Log in" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Buying Catalogue admin" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Manage catalogue solutions" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Manage catalogue solutions" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Row, new() { Name = "AccuRx" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "AccuRx" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Row, new() { Name = "Associated Services" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Associated services" }).IsVisibleAsync());
+        // Catalogue solutions - Associated services - Fieldset missing legend
+        // Catalogue solutions - Associated services - Empty form label
+    }
+
     private async Task CompleteRecaptchaAsync()
     {
         await RecaptchaCheckbox.WaitForAsync(new() { State = WaitForSelectorState.Visible });
