@@ -2,14 +2,27 @@ resource "azurerm_storage_account" "storage_account" {
   name                = var.storage_account_name
   resource_group_name = var.resource_group
 
-  location                 = var.region
-  account_tier             = "Standard"
-  account_kind             = "StorageV2"
-  account_replication_type = "GRS"
-  shared_access_key_enabled = false
+  location                        = var.region
+  account_tier                    = "Standard"
+  account_kind                    = "StorageV2"
+  account_replication_type        = "GRS"
+  shared_access_key_enabled       = false
+  allow_nested_items_to_be_public = false
 
   min_tls_version            = "TLS1_2"
   https_traffic_only_enabled = true
+
+  blob_properties {
+    versioning_enabled = true
+
+    delete_retention_policy {
+      days = 30
+    }
+
+    container_delete_retention_policy {
+      days = 30
+    }
+  }
 
   network_rules {
     default_action             = "Deny"
