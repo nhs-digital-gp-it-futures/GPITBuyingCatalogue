@@ -1,8 +1,9 @@
-﻿using Microsoft.Playwright;
+﻿using System.Reflection;
+using Microsoft.Playwright;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Infrastructure;
-using static Microsoft.Playwright.Assertions;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.TestData.Builders;
 using Xunit.Abstractions;
+using static Microsoft.Playwright.Assertions;
 
 namespace NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Tests.Login;
 
@@ -132,6 +133,60 @@ public class LoginTests : BaseTest
         // Catalogue solutions - Associated services - Fieldset missing legend
         // Catalogue solutions - Associated services - Empty form label
     }
+
+    [Fact]
+    public async Task ManageSolutionPageMissingLegend()
+    {
+        await Page.GotoAsync(Fixture.BaseUrl);
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Log in" }).ClickAsync();
+
+        await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        Assert.Contains("login", Page.Url.ToLower());
+
+        await Page.GetByLabel("Email").FillAsync("bobsmith@email.com");
+        await Page.GetByLabel("Password").FillAsync("Pass123$");
+        await CompleteRecaptchaAsync();
+
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Log in" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Buying Catalogue admin" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Manage catalogue solutions" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Manage catalogue solutions" }).IsVisibleAsync());
+
+        await Page.Locator("summary").Filter(new() { HasText = "Filter catalogue solutions" }).ClickAsync();
+        // Manage Catalogue Solutions Page — Missing legend from Fieldset
+
+        await Page.GetByRole(AriaRole.Row, new() { Name = "AccuRx" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "AccuRx" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Row, new() { Name = "Hosting type" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Hosting type" }).IsVisibleAsync());
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Add a hosting type" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Add a hosting type" }).IsVisibleAsync());
+        // Catalogue Solutions Page - Add a hosting type - Missing legend from Fieldset
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Go back" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Hosting type" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Row, new() { Name = "Public cloud" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Public cloud hosting" }).IsVisibleAsync());
+        //Catalogue solutions page - Public cloud hosting - Missing legend
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Catalogue solutions", Exact = true }).ClickAsync();
+        await Page.GetByRole(AriaRole.Row, new() { Name = "AccuRx" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "AccuRx" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Row, new() { Name = "List price" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "List price" }).IsVisibleAsync());
+
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Add a list price" }).ClickAsync();
+        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "List price type" }).IsVisibleAsync());
+        //Catalogue solutions page - List price type -Missing legend
+    }
+
+    //25445 - Catalogue Solutions Page 
 
     private async Task CompleteRecaptchaAsync()
     {
