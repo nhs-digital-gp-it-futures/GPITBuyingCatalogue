@@ -16,7 +16,7 @@
         </nhs-inset-text>
 
         <form method="post">
-            <nhs-fieldset-form-label label-text="Standard status" size="Medium" asp-for="Compliance">
+            <nhs-fieldset-form-label label-text="Standard status" size="Large" asp-for="Compliance">
                 <nhs-radio-buttons asp-for="Compliance" values="@Model.ComplianceOptions.Cast<object>()"
                                    display-name="Text"
                                    value-name="Value" />

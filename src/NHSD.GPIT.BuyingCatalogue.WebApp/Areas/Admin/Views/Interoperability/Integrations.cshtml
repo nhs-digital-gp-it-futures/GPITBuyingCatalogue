@@ -162,7 +162,9 @@
                 </nhs-card>
             }
             <hr>
-            <h2 for="@nameof(Model.Link)">Supplier asserted integrations (optional)</h2>
+            <h2>
+                <label asp-for="Link">Supplier asserted integrations (optional)</label>
+            </h2>
 
             <form method="post">
                 <input type="hidden" asp-for="@Model.BackLink" />
