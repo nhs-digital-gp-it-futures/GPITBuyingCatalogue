@@ -30,6 +30,18 @@ resource "azurerm_resource_group" "function_app_rg" {
   location = var.region
 }
 
+resource "azurerm_log_analytics_workspace" "log_analytics" {
+  name                = "${local.project_environment}-log-analytics"
+  location            = var.region
+  resource_group_name = azurerm_resource_group.function_app_rg.name
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+
+  tags = {
+    environment  = var.environment
+  }
+}
+
 resource "azurerm_management_lock" "function_app_rg_delete_lock" {
   name       = "${local.project_environment}-rg-functionapp-delete-protection"
   scope      = azurerm_resource_group.function_app_rg.id
@@ -45,6 +57,22 @@ resource "azurerm_virtual_network" "function_app_vnet" {
 
   tags = {
     environment = var.environment
+  }
+}
+
+resource "azurerm_monitor_diagnostic_setting" "function_app_vnet" {
+  name               = "${azurerm_virtual_network.function_app_vnet.name}-diagnostics"
+  target_resource_id = azurerm_virtual_network.function_app_vnet.id
+
+  log_analytics_workspace_id     = azurerm_log_analytics_workspace.log_analytics.id
+  log_analytics_destination_type = "AzureDiagnostics"
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  enabled_metric {
+    category = "AllMetrics"
   }
 }
 
