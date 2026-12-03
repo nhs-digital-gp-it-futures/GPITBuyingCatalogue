@@ -7,6 +7,7 @@ namespace NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Tests.Accessibility;
 public class AccessibilityTests : BaseTest
 {
     private const string SolutionName = "Emis Web GP";
+    private const string AdminSolutionName = "AccuRx";
 
     public AccessibilityTests(TestServerFixture fixture, ITestOutputHelper output)
         : base(fixture, output) { }
@@ -131,5 +132,38 @@ public class AccessibilityTests : BaseTest
     {
         await OrderPages.GoToQuantityOfCatalogueSolutionPageAsync(SolutionName);
         await OrderPages.Quantity.AssertHeadingLevelsNotSkippedAsync();
+    }
+
+    // --- Admin side ---
+
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task ManageSolution_HeadingLevelsNotSkipped()
+    {
+        await AdminPages.LoginAsAdminAsync();
+
+        await AdminPages.GoToAddFlatListPriceAsync(AdminSolutionName);
+        await AssertHeadingLevelsNotSkippedAsync();
+
+        await AdminPages.GoToAddTieredListPriceAsync(AdminSolutionName);
+        await AssertHeadingLevelsNotSkippedAsync();
+
+        await AdminPages.GoToEditFlatListPriceAsync(AdminSolutionName);
+        await AssertHeadingLevelsNotSkippedAsync();
+
+        await AdminPages.GoToStandardDetailsAsync(AdminSolutionName);
+        await AssertHeadingLevelsNotSkippedAsync();
+
+        await AdminPages.GoToServiceLevelAgreementAsync(AdminSolutionName);
+        await AssertHeadingLevelsNotSkippedAsync();
+
+        await AdminPages.GoToServiceAvailabilityTimesAsync(AdminSolutionName);
+        await AssertHeadingLevelsNotSkippedAsync();
+
+        await AdminPages.GoToSupportContactDetailsAsync(AdminSolutionName);
+        await AssertHeadingLevelsNotSkippedAsync();
+
+        await AdminPages.GoToServiceLevelsAsync(AdminSolutionName);
+        await AssertHeadingLevelsNotSkippedAsync();
     }
 }

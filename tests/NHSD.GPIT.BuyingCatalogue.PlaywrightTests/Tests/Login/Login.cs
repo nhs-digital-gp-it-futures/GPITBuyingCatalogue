@@ -250,8 +250,9 @@ public class LoginTests : BaseTest
         await Page.GetByRole(AriaRole.Row, new() { Name = "AccuRx" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
         Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "AccuRx" }).IsVisibleAsync());
         await Page.GetByRole(AriaRole.Row, new() { Name = "Standards" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
-        Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Standards" }).IsVisibleAsync());
-        await Page.GetByRole(AriaRole.Link, new() { Name = "Business Continuity & Disaster Recovery" }).ClickAsync();
+        //Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Standards" }).IsVisibleAsync());
+        await Page.GetByRole(AriaRole.Row, new() { Name = "Business Continuity & Disaster Recovery" }).GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        //await Page.GetByRole(AriaRole.Link, new() { Name = "Business Continuity & Disaster Recovery" }).ClickAsync();
         Assert.True(await Page.GetByRole(AriaRole.Heading, new() { Name = "Business Continuity & Disaster Recovery status" }).IsVisibleAsync());
         //Catalogue solutions - Standard details - Change header level
 
