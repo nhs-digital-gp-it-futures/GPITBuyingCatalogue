@@ -137,7 +137,7 @@ namespace NHSD.GPIT.BuyingCatalogue.Services.Solutions
                         && ci.Supplier.IsActive)
                 .Select(ci => new SearchFilterModel { Title = ci.Name, Category = "Solution", });
 
-            var searchBySupplierNameQuery = dbContext.Suppliers.Include(s => s.CatalogueItems).AsNoTracking()
+            var searchBySupplierNameQuery = dbContext.Suppliers.AsNoTracking()
                 .Where(s => s.Name.Contains(searchTerm) && s.IsActive)
                 .SelectMany(s => s.CatalogueItems)
                 .Where(ci => ci.CatalogueItemType == CatalogueItemType.Solution && AllowedPublicationStatuses.Contains(ci.PublishedStatus, null))
