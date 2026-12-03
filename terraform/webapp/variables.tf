@@ -72,7 +72,6 @@ variable "notify_api_key" {
 
 variable "primary_env" {
   type = string
-  default = ""
 }
 
 variable "recaptcha_site_key" {
