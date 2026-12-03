@@ -30,6 +30,18 @@ resource "azurerm_resource_group" "function_app_rg" {
   location = var.region
 }
 
+resource "azurerm_log_analytics_workspace" "log_analytics" {
+  name                = "${local.project_environment}-log-analytics"
+  location            = var.region
+  resource_group_name = azurerm_resource_group.function_app_rg.name
+  sku                 = "PerGB2018"
+  retention_in_days   = 30
+
+  tags = {
+    environment  = var.environment
+  }
+}
+
 resource "azurerm_management_lock" "function_app_rg_delete_lock" {
   name       = "${local.project_environment}-rg-functionapp-delete-protection"
   scope      = azurerm_resource_group.function_app_rg.id
@@ -45,6 +57,22 @@ resource "azurerm_virtual_network" "function_app_vnet" {
 
   tags = {
     environment = var.environment
+  }
+}
+
+resource "azurerm_monitor_diagnostic_setting" "function_app_vnet" {
+  name               = "${azurerm_virtual_network.function_app_vnet.name}-diagnostics"
+  target_resource_id = azurerm_virtual_network.function_app_vnet.id
+
+  log_analytics_workspace_id     = azurerm_log_analytics_workspace.log_analytics.id
+  log_analytics_destination_type = "AzureDiagnostics"
+
+  enabled_log {
+    category_group = "allLogs"
+  }
+
+  enabled_metric {
+    category = "AllMetrics"
   }
 }
 
@@ -74,12 +102,25 @@ resource "azurerm_service_plan" "function_app_plan" {
 }
 
 resource "azurerm_storage_account" "function_app_storage" {
-  name                      = "${var.project}${local.environment_short_name}fast"
-  location                  = azurerm_resource_group.function_app_rg.location
-  resource_group_name       = azurerm_resource_group.function_app_rg.name
-  account_tier              = "Standard"
-  account_replication_type  = "LRS"
-  shared_access_key_enabled = false
+  name                            = "${var.project}${local.environment_short_name}fast"
+  location                        = azurerm_resource_group.function_app_rg.location
+  resource_group_name             = azurerm_resource_group.function_app_rg.name
+  account_tier                    = "Standard"
+  account_replication_type        = "GRS"
+  shared_access_key_enabled       = false
+  allow_nested_items_to_be_public = false
+
+  blob_properties {
+    versioning_enabled = true
+
+    delete_retention_policy {
+      days = 30
+    }
+
+    container_delete_retention_policy {
+      days = 30
+    }
+  }
 
   network_rules {
     default_action             = "Deny"
@@ -96,7 +137,7 @@ data "azurerm_role_definition" "storage_service_props_reader" {
 resource "azurerm_storage_container" "function_app_container" {
   name                  = "capabilities-update"
   storage_account_id    = azurerm_storage_account.function_app_storage.id
-  container_access_type = "container"
+  container_access_type = "private"
 }
 
 resource "azurerm_storage_queue" "send_email_queue" {
