@@ -133,14 +133,14 @@ namespace NHSD.GPIT.BuyingCatalogue.Services.Solutions
                     ci =>
                         ci.Name.Contains(searchTerm)
                         && ci.CatalogueItemType == CatalogueItemType.Solution
-                        && AllowedPublicationStatuses.AsEnumerable().Contains(ci.PublishedStatus, null)
+                        && AllowedPublicationStatuses.Contains(ci.PublishedStatus, null)
                         && ci.Supplier.IsActive)
                 .Select(ci => new SearchFilterModel { Title = ci.Name, Category = "Solution", });
 
             var searchBySupplierNameQuery = dbContext.Suppliers.Include(s => s.CatalogueItems).AsNoTracking()
                 .Where(s => s.Name.Contains(searchTerm) && s.IsActive)
                 .SelectMany(s => s.CatalogueItems)
-                .Where(ci => ci.CatalogueItemType == CatalogueItemType.Solution && AllowedPublicationStatuses.AsEnumerable().Contains(ci.PublishedStatus, null))
+                .Where(ci => ci.CatalogueItemType == CatalogueItemType.Solution && AllowedPublicationStatuses.Contains(ci.PublishedStatus, null))
                 .Select(ci => new SearchFilterModel { Title = ci.Name, Category = "Solution", });
 
             return await searchBySolutionNameQuery
