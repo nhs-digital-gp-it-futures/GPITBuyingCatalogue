@@ -12,7 +12,7 @@ resource "azurerm_log_analytics_workspace" "log_analytics" {
 }
 
 resource "azurerm_log_analytics_workspace" "core_keyvault" {
-  count = var.environment != "dev" ? 1 : 0
+  count = local.core_env != "dev" ? 1 : 0
 
   name                = "${var.project}-${local.core_env}-core-keyvault-logs"
   location            = data.azurerm_key_vault.keyvault_core.location
@@ -26,7 +26,7 @@ resource "azurerm_log_analytics_workspace" "core_keyvault" {
 }
 
 data "azurerm_log_analytics_workspace" "log_analytics" {
-  count               = var.environment == "dev" ? 1 : 0
+  count               = local.core_env == "dev" ? 1 : 0
   name                = "${var.project}-dev-core-keyvault-logs"
-  resource_group_name = azurerm_resource_group.log-analytics.name
+  resource_group_name = data.azurerm_key_vault.keyvault_core.resource_group_name
 }

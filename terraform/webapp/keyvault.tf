@@ -15,7 +15,7 @@ module "keyvault" {
   kv_access_group            = var.kv_access_group
   log_analytics_workspace_id = azurerm_log_analytics_workspace.log_analytics.id
   core_log_analytics_workspace_id = (
-    var.environment != "dev"
+    local.core_env != "dev"
     ? azurerm_log_analytics_workspace.core_keyvault[0].id
     : data.azurerm_log_analytics_workspace.log_analytics[0].id
   )
