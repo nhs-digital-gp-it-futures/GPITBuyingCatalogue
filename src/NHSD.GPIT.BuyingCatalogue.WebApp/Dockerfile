@@ -1,16 +1,20 @@
 #See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.12-alpine3.23 AS base
-RUN apk add --no-cache icu-libs chromium
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine3.24 AS base
+RUN apk update && apk upgrade && \
+    apk add --no-cache icu-libs chromium && \
+    rm -rf /var/cache/apk/*
 
 ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
 WORKDIR /app
 EXPOSE 80
 EXPOSE 443
 
-FROM node:24-alpine3.23 AS node
+FROM node:24-alpine3.24 AS node
+RUN apk update && apk upgrade && rm -rf /var/cache/apk/*
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0.401-alpine3.23 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine3.24 AS build
+RUN apk update && apk upgrade && rm -rf /var/cache/apk/*
 COPY --from=node /usr/local/ /usr/local/
 WORKDIR /src
 
