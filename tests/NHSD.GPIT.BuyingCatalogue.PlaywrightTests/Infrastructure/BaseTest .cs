@@ -3,6 +3,7 @@ using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Pages.Admin;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Pages.Competitions;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Pages.Ordering;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.TestData;
+using static Microsoft.Playwright.Assertions;
 using Xunit.Abstractions;
 
 namespace NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Infrastructure;
@@ -94,6 +95,22 @@ public abstract class BaseTest : IAsyncLifetime
 
             previousLevel = currentLevel;
         }
+    }
+
+    // Asserts the first fieldset on the current page has a non-empty legend.
+    protected async Task AssertFirstFieldsetHasLegendAsync()
+    {
+        var fieldset = Page.Locator("fieldset").First;
+        await Expect(fieldset).ToBeVisibleAsync();
+
+        var legend = fieldset.Locator("legend");
+        var legendCount = await legend.CountAsync();
+        Assert.True(legendCount > 0,
+            "Fieldset has no legend (WAVE: fieldset missing legend, WCAG 1.3.1).");
+
+        var legendText = await legend.First.InnerTextAsync();
+        Assert.False(string.IsNullOrWhiteSpace(legendText),
+            "Fieldset legend is empty (WAVE: fieldset missing legend, WCAG 1.3.1).");
     }
 
     private async Task<IBrowser> CreateBrowserAsync() =>

@@ -134,7 +134,7 @@ public class AccessibilityTests : BaseTest
         await OrderPages.Quantity.AssertHeadingLevelsNotSkippedAsync();
     }
 
-    // --- Admin side ---
+    //Admin side
 
     [Fact]
     [Trait("Category", Categories.Accessibility)]
@@ -165,5 +165,24 @@ public class AccessibilityTests : BaseTest
 
         await AdminPages.GoToServiceLevelsAsync(AdminSolutionName);
         await AssertHeadingLevelsNotSkippedAsync();
+    }
+
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task ManageSolution_FieldsetsHaveLegends()
+    {
+        await AdminPages.LoginAsAdminAsync();
+
+        await AdminPages.GoToManageSolutionsFilterAsync();
+        await AssertFirstFieldsetHasLegendAsync();
+
+        await AdminPages.GoToAddHostingTypeAsync(AdminSolutionName);
+        await AssertFirstFieldsetHasLegendAsync();
+
+        await AdminPages.GoToPublicCloudHostingAsync(AdminSolutionName);
+        await AssertFirstFieldsetHasLegendAsync();
+
+        await AdminPages.GoToListPriceTypeAsync(AdminSolutionName);
+        await AssertFirstFieldsetHasLegendAsync();
     }
 }

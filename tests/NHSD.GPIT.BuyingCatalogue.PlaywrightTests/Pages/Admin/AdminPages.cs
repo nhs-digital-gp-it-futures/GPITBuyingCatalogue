@@ -251,9 +251,6 @@ public class AdminPages
     {
         await ReturnToSolutionEditAsync(solutionName);
         await OpenSectionAsync("Standards");
-        await _page.GetByRole(AriaRole.Heading, new() { Name = "Standards" }).WaitForAsync();
-
-        // Standard name is cell text; the clickable control is the row's Edit link
         await _page.GetByRole(AriaRole.Row, new() { Name = "Business Continuity & Disaster Recovery" })
             .GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
         await _page.GetByRole(AriaRole.Heading, new() { Name = "Business Continuity & Disaster Recovery status" }).WaitForAsync();
@@ -287,7 +284,33 @@ public class AdminPages
         await _page.GetByRole(AriaRole.Heading, new() { Name = "Service levels" }).WaitForAsync();
     }
 
-    private async Task GoToListPriceTypeAsync(string solutionName)
+    public async Task GoToManageSolutionsFilterAsync()
+    {
+        await Dashboard.GoToManageCatalogueSolutionsAsync();
+        await ManageSolutions.AssertOnPageAsync();
+        await _page.Locator("summary").Filter(new() { HasText = "Filter catalogue solutions" }).ClickAsync();
+    }
+    
+    public async Task GoToAddHostingTypeAsync(string solutionName)
+    {
+        await GoToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("Hosting type");
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Hosting type" }).WaitForAsync();
+        await _page.GetByRole(AriaRole.Link, new() { Name = "Add a hosting type" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Add a hosting type" }).WaitForAsync();
+    }
+
+    public async Task GoToPublicCloudHostingAsync(string solutionName)
+    {
+        await ReturnToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("Hosting type");
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Hosting type" }).WaitForAsync();
+        await _page.GetByRole(AriaRole.Row, new() { Name = "Public cloud" })
+            .GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Public cloud hosting" }).WaitForAsync();
+    }
+
+    public async Task GoToListPriceTypeAsync(string solutionName)
     {
         await ReturnToSolutionEditAsync(solutionName);
         await OpenSectionAsync("List price");
