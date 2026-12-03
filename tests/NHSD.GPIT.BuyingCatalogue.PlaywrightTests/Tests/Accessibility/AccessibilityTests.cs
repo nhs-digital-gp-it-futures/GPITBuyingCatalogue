@@ -16,17 +16,7 @@ public class AccessibilityTests : BaseTest
     public async Task LoginPage_AccessibilityScan()
     {
         await OrderPages.Login.NavigateAsync(Fixture.BaseUrl);
-        var result = await OrderPages.Login.RunAccessibilityScanAsync();
-
-        AccessibilityReporter.Report(result, Output, "Login page");
-
-        var blocking = result.Violations
-            .Where(v => v.Impact == "critical" || v.Impact == "serious")
-            .ToList();
-
-        Assert.True(
-            blocking.Count == 0,
-            $"Login page has {blocking.Count} critical or serious accessibility violations. See test output for detail.");
+        await AssertNoBlockingAccessibilityViolationsAsync("Login page");
     }
 
     [Fact]
@@ -35,17 +25,39 @@ public class AccessibilityTests : BaseTest
     {
         await OrderPages.LoginAsync();
         await OrderPages.GoToOrderTypePageAsync();
-        var result = await OrderPages.OrderType.RunAccessibilityScanAsync();
+        await AssertNoBlockingAccessibilityViolationsAsync("What do you want to order? (order type page)");
+    }
 
-        AccessibilityReporter.Report(result, Output, "What do you want to order? (order type page)");
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task UploadServiceRecipientsPage_AccessibilityScan()
+    {
+        await OrderPages.GoToUploadServiceRecipientsPageAsync(SolutionName);
+        await AssertNoBlockingAccessibilityViolationsAsync("Upload service recipients page");
+    }
 
-        var blocking = result.Violations
-            .Where(v => v.Impact == "critical" || v.Impact == "serious")
-            .ToList();
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task AddServiceRecipientsPage_AccessibilityScan()
+    {
+        await OrderPages.GoToAddServiceRecipientsPageAsync();
+        await AssertNoBlockingAccessibilityViolationsAsync("Add service recipients page");
+    }
 
-        Assert.True(
-            blocking.Count == 0,
-            $"Login page has {blocking.Count} critical or serious accessibility violations. See test output for detail.");
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task ReviewPlannedDeliveryDatesPage_AccessibilityScan()
+    {
+        await OrderPages.GoToReviewPlannedDeliveryDatesPageAsync(SolutionName);
+        await AssertNoBlockingAccessibilityViolationsAsync("Review planned delivery dates page");
+    }
+
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task ConfirmQuantitiesPage_AccessibilityScan()
+    {
+        await OrderPages.GoToConfirmQuantitiesPageAsync(SolutionName);
+        await AssertNoBlockingAccessibilityViolationsAsync("Confirm quantities page");
     }
 
     [Fact]
@@ -62,78 +74,6 @@ public class AccessibilityTests : BaseTest
     {
         await OrderPages.GoToOrderCompletedPageAsync(SolutionName);
         await OrderPages.ReviewOrder.AssertPageHasTitleAsync();
-    }
-
-    [Fact]
-    [Trait("Category", Categories.Accessibility)]
-    public async Task UploadServiceRecipientsPage_AccessibilityScan()
-    {
-        await OrderPages.GoToUploadServiceRecipientsPageAsync(SolutionName);
-        var result = await OrderPages.ServiceRecipients.RunAccessibilityScanAsync();
-
-        AccessibilityReporter.Report(result, Output, "Upload service recipients page");
-
-        var blocking = result.Violations
-            .Where(v => v.Impact == "critical" || v.Impact == "serious")
-            .ToList();
-
-        Assert.True(
-            blocking.Count == 0,
-            $"Login page has {blocking.Count} critical or serious accessibility violations. See test output for detail.");
-    }
-
-    [Fact]
-    [Trait("Category", Categories.Accessibility)]
-    public async Task AddServiceRecipientsPage_AccessibilityScan()
-    {
-        await OrderPages.GoToAddServiceRecipientsPageAsync();
-        var result = await OrderPages.ServiceRecipients.RunAccessibilityScanAsync();
-
-        AccessibilityReporter.Report(result, Output, "Add service recipients page");
-
-        var blocking = result.Violations
-            .Where(v => v.Impact == "critical" || v.Impact == "serious")
-            .ToList();
-
-        Assert.True(
-            blocking.Count == 0,
-            $"Login page has {blocking.Count} critical or serious accessibility violations. See test output for detail.");
-    }
-
-    [Fact]
-    [Trait("Category", Categories.Accessibility)]
-    public async Task ReviewPlannedDeliveryDatesPage_AccessibilityScan()
-    {
-        await OrderPages.GoToReviewPlannedDeliveryDatesPageAsync(SolutionName);
-        var result = await OrderPages.PlannedDeliveryDates.RunAccessibilityScanAsync();
-
-        AccessibilityReporter.Report(result, Output, "Review planned delivery dates page");
-
-        var blocking = result.Violations
-            .Where(v => v.Impact == "critical" || v.Impact == "serious")
-            .ToList();
-
-        Assert.True(
-            blocking.Count == 0,
-            $"Login page has {blocking.Count} critical or serious accessibility violations. See test output for detail.");
-    }
-
-    [Fact]
-    [Trait("Category", Categories.Accessibility)]
-    public async Task ConfirmQuantitiesPage_AccessibilityScan()
-    {
-        await OrderPages.GoToConfirmQuantitiesPageAsync(SolutionName);
-        var result = await OrderPages.Quantity.RunAccessibilityScanAsync();
-
-        AccessibilityReporter.Report(result, Output, "Confirm quantities page");
-
-        var blocking = result.Violations
-            .Where(v => v.Impact == "critical" || v.Impact == "serious")
-            .ToList();
-
-        Assert.True(
-            blocking.Count == 0,
-            $"Confirm quantities page has {blocking.Count} critical or serious accessibility violations. See test output for detail.");
     }
 
     [Fact]

@@ -57,6 +57,22 @@ public abstract class BaseTest : IAsyncLifetime
         _playwright.Dispose();
     }
 
+    // Scans the current page for accessibility issues, reports the results
+    protected async Task AssertNoBlockingAccessibilityViolationsAsync(string pageName)
+    {
+        var result = await new AccessibilityScanner(Page).ScanAsync();
+
+        AccessibilityReporter.Report(result, Output, pageName);
+
+        var blocking = result.Violations
+            .Where(v => v.Impact == "critical" || v.Impact == "serious")
+            .ToList();
+
+        Assert.True(
+            blocking.Count == 0,
+            $"{pageName} has {blocking.Count} critical or serious accessibility violations. See test output for detail.");
+    }
+
     private async Task<IBrowser> CreateBrowserAsync() =>
         await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
         {
