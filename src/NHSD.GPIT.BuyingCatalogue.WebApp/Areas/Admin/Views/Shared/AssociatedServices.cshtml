@@ -17,7 +17,7 @@
                             text="Manage associated services"/>
 
         <p>
-            If an associated service is not listed, you can add it using the manage associated services link. It’ll then
+            dIf an associated service is not listed, you can add it using the manage associated services link. It’ll then
             be available for selection on all your @(Model.CatalogueItemTypeName).
         </p>
 
@@ -31,6 +31,7 @@
             @if (Model.SelectableAssociatedServices.Any())
             {
                 <nhs-fieldset-form-container asp-for="@Model.SelectableAssociatedServices">
+                    <legend name="Associated Services"></legend>
                     <nhs-table data-test-id="associated-services-table" label-text="Associated services available">
                         <nhs-table-column>
                             <span class="nhsuk-u-visually-hidden">Selected</span>
@@ -59,7 +60,9 @@
                                 <nhs-table-cell>
                                     <nhs-checkbox-container>
                                         <nhs-checkbox asp-for="@Model.SelectableAssociatedServices[i].Selected"
-                                                      hidden-input="@Model.SelectableAssociatedServices[i].CatalogueItemId"/>
+                                                      hidden-input="@Model.SelectableAssociatedServices[i].CatalogueItemId"
+                                                      label-text="<span class='nhsuk-u-visually-hidden'>Select @Model.SelectableAssociatedServices[i].Name</span>"
+                                                      use-embedded-html="true" />
                                     </nhs-checkbox-container>
                                 </nhs-table-cell>
                                 <nhs-table-cell style="white-space:nowrap">
