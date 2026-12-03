@@ -71,7 +71,7 @@ variable "notify_api_key" {
 }
 
 variable "primary_env" {
-  type    = string
+  type = string
   default = ""
 }
 
