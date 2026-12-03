@@ -166,7 +166,7 @@ resource "azurerm_monitor_diagnostic_setting" "app_gateway" {
   name               = "${local.gateway_name}-diagnostics"
   target_resource_id = azurerm_application_gateway.app_gateway[count.index].id
 
-  log_analytics_workspace_id     = azurerm_log_analytics_workspace.log_analytics.id
+  log_analytics_workspace_id     = var.log_analytics_workspace_id
   log_analytics_destination_type = "Dedicated"
 
   enabled_log {
