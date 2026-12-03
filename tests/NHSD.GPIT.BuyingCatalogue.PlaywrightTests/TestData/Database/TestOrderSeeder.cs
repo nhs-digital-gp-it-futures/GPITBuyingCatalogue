@@ -5,6 +5,7 @@ namespace NHSD.GPIT.BuyingCatalogue.PlaywrightTests.TestData.Database;
 /// <summary>
 /// Creates a fresh completed order for Amend Journey tests to avoid modifying shared baseline test data.
 /// </summary>
+/// Testing the sql connection
 public static class TestOrderSeeder
 {
     private static readonly string ScriptPath =
