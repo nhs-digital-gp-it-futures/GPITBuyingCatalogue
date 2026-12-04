@@ -319,6 +319,20 @@ public class AdminPages
         await _page.GetByRole(AriaRole.Heading, new() { Name = "List price type" }).WaitForAsync();
     }
 
+    public async Task GoToSolutionInteroperabilityAsync(string solutionName)
+    {
+        await GoToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("Interoperability");
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Interoperability" }).WaitForAsync();
+    }
+
+    public async Task GoToSolutionAssociatedServicesAsync(string solutionName)
+    {
+        await GoToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("Associated Services");
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Associated services" }).WaitForAsync();
+    }
+
     // --- Accessibility navigation: shared helpers
     private async Task GoToSolutionEditAsync(string solutionName)
     {

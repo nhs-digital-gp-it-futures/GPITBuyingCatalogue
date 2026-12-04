@@ -113,6 +113,27 @@ public abstract class BaseTest : IAsyncLifetime
             "Fieldset legend is empty (WAVE: fieldset missing legend, WCAG 1.3.1).");
     }
 
+    // Asserts no form label on the current page is present but empty.
+    protected async Task AssertNoEmptyFormLabelsAsync()
+    {
+        var labels = await Page.Locator("label").AllAsync();
+
+        foreach (var label in labels)
+        {
+            var text = await label.TextContentAsync();
+            Assert.False(
+                string.IsNullOrWhiteSpace(text),
+                "A form label is present but empty (WAVE: empty form label, WCAG 1.3.1 / 3.3.2).");
+        }
+    }
+
+    // Asserts a heading with the given text is at the expected level (e.g. 2 for h2).
+    protected async Task AssertHeadingLevelAsync(string headingText, int expectedLevel)
+    {
+        var heading = Page.GetByRole(AriaRole.Heading, new() { Name = headingText, Level = expectedLevel });
+        await Expect(heading).ToBeVisibleAsync();
+    }
+
     private async Task<IBrowser> CreateBrowserAsync() =>
         await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
         {

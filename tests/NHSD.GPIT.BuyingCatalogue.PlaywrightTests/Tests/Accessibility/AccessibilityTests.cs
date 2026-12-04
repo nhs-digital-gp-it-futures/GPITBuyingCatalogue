@@ -1,4 +1,5 @@
-﻿using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Infrastructure;
+﻿using Microsoft.Playwright;
+using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Infrastructure;
 using Xunit.Abstractions;
 
 namespace NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Tests.Accessibility;
@@ -184,5 +185,38 @@ public class AccessibilityTests : BaseTest
 
         await AdminPages.GoToListPriceTypeAsync(AdminSolutionName);
         await AssertFirstFieldsetHasLegendAsync();
+    }
+
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task SupplierIntegrations_AccessibilityScan()
+    {
+        await AdminPages.LoginAsAdminAsync();
+        await AdminPages.GoToSolutionInteroperabilityAsync(AdminSolutionName);
+        await AssertNoBlockingAccessibilityViolationsAsync("Supplier integrations (Interoperability edit)");
+    }
+
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task AssociatedServices_FieldsetAndLabelsValid()
+    {
+        await AdminPages.LoginAsAdminAsync();
+        await AdminPages.GoToSolutionAssociatedServicesAsync(AdminSolutionName);
+
+        await AssertFirstFieldsetHasLegendAsync();
+        await AssertNoEmptyFormLabelsAsync();
+    }
+
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task InteroperabilitySolutionPage_HeadingsAreH2()
+    {
+        await OrderPages.GoToSolutionSummaryPageAsync("AccuRx");
+
+        // Jump to the Interoperability section of the solution page
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Interoperability" }).ClickAsync();
+
+        await AssertHeadingLevelAsync("NHS assured integrations", 2);
+        await AssertHeadingLevelAsync("Supplier asserted integrations", 2);
     }
 }
