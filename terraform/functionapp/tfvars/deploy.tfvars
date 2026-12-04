@@ -8,3 +8,4 @@ notify_api_key                 = "$(tf_notify_api_key)"
 trud_api_key                   = "$(tf_trud_api_key)"
 trud_item_id                   = "$(tf_trud_item_id)"
 infrastructure_subscription_id = "$(tf_infrastructure_subscription_id)"
+enable_function_app_rg_delete_lock = false

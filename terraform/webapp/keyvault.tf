@@ -1,5 +1,5 @@
 module "keyvault" {
-  source                    = "./modules/keyvault"
+  source = "./modules/keyvault"
 
   count = 1
 
@@ -13,4 +13,11 @@ module "keyvault" {
   keyvault_core_id          = data.azurerm_key_vault.keyvault_core.id
   kv_sqlusername            = var.kv_sqlusername
   kv_access_group           = var.kv_access_group
+  enable_keyvault_rg_delete_lock = var.enable_keyvault_rg_delete_lock
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.log_analytics.id
+  core_log_analytics_workspace_id = (
+    local.core_env != "dev"
+    ? azurerm_log_analytics_workspace.core_keyvault[0].id
+    : data.azurerm_log_analytics_workspace.log_analytics[0].id
+  )
 }

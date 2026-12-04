@@ -86,3 +86,51 @@ variable "recaptcha_secret_key" {
 variable "calloff_terms_url" {
   type = string
 }
+
+variable "enable_webapp_rg_delete_lock" {
+  description = "Whether to create the webapp resource group delete lock."
+  type        = bool
+  default     = false
+}
+
+variable "enable_sql_server_rg_delete_lock" {
+  description = "Whether to create the SQL Server resource group delete lock."
+  type        = bool
+  default     = false
+}
+
+variable "enable_storageaccount_rg_delete_lock" {
+  description = "Whether to create the storage account resource group delete lock."
+  type        = bool
+  default     = false
+}
+
+variable "enable_app_insights_rg_delete_lock" {
+  description = "Whether to create the App Insights resource group delete lock."
+  type        = bool
+  default     = false
+}
+
+variable "enable_virtualnet_rg_delete_lock" {
+  description = "Whether to create the virtual network resource group delete lock."
+  type        = bool
+  default     = false
+}
+
+variable "enable_app_gateway_rg_delete_lock" {
+  description = "Whether to create the application gateway resource group delete lock."
+  type        = bool
+  default     = false
+}
+
+variable "enable_log_analytics_rg_delete_lock" {
+  description = "Whether to create the Log Analytics resource group delete lock."
+  type        = bool
+  default     = false
+}
+
+variable "enable_keyvault_rg_delete_lock" {
+  description = "Whether to create the Key Vault resource group delete lock."
+  type        = bool
+  default     = false
+}
