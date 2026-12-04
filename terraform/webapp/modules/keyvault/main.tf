@@ -29,7 +29,7 @@ resource "azurerm_key_vault" "keyvault" {
   resource_group_name             = azurerm_resource_group.keyvault.name
   location                        = var.region
   tenant_id                       = var.tenant_id
-  rbac_authorization_enabled      = "true"
+  rbac_authorization_enabled      = "false"
   enabled_for_disk_encryption     = "true"
   sku_name                        = "standard"
   enabled_for_template_deployment = "true"
