@@ -30,7 +30,6 @@ resource "azurerm_key_vault" "keyvault" {
   location                        = var.region
   tenant_id                       = var.tenant_id
   rbac_authorization_enabled      = "false"
-  enabled_for_disk_encryption     = "true"
   sku_name                        = "standard"
   enabled_for_template_deployment = "true"
   purge_protection_enabled        = "true"
