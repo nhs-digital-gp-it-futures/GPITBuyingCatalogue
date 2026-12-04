@@ -13,4 +13,5 @@ module "keyvault" {
   keyvault_core_id          = data.azurerm_key_vault.keyvault_core.id
   kv_sqlusername            = var.kv_sqlusername
   kv_access_group           = var.kv_access_group
+  enable_keyvault_rg_delete_lock = var.enable_keyvault_rg_delete_lock
 }

@@ -12,10 +12,16 @@ resource "azurerm_resource_group" "keyvault" {
 }
 
 resource "azurerm_management_lock" "keyvault_rg_delete_lock" {
+  count      = var.enable_keyvault_rg_delete_lock ? 1 : 0
   name       = "${var.project}-${var.environment}-rg-keyvault-delete-protection"
   scope      = azurerm_resource_group.keyvault.id
   lock_level = "CanNotDelete"
   notes      = "Prevents accidental deletion of the keyvault resource group and its resources."
+}
+
+moved {
+  from = azurerm_management_lock.keyvault_rg_delete_lock
+  to   = azurerm_management_lock.keyvault_rg_delete_lock[0]
 }
 
 resource "azurerm_key_vault" "keyvault" {
