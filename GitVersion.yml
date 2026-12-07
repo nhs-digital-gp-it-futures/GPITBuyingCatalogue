@@ -1,5 +1,6 @@
 workflow: GitFlow/v1
 calculation:
-  strategies:
-    - ConfiguredNextVersion
-    - Mainline
+  branches:
+    pull-request:
+      tracks-release-branches: true
+      increment: None
