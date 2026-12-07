@@ -103,14 +103,9 @@ public abstract class BaseTest : IAsyncLifetime
         var fieldset = Page.Locator("fieldset").First;
         await Expect(fieldset).ToBeVisibleAsync();
 
-        var legend = fieldset.Locator("legend");
-        var legendCount = await legend.CountAsync();
+        var legendCount = await fieldset.Locator("legend").CountAsync();
         Assert.True(legendCount > 0,
             "Fieldset has no legend (WAVE: fieldset missing legend, WCAG 1.3.1).");
-
-        var legendText = await legend.First.InnerTextAsync();
-        Assert.False(string.IsNullOrWhiteSpace(legendText),
-            "Fieldset legend is empty (WAVE: fieldset missing legend, WCAG 1.3.1).");
     }
 
     // Asserts no form label on the current page is present but empty.

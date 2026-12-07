@@ -212,8 +212,6 @@ public class AccessibilityTests : BaseTest
     public async Task InteroperabilitySolutionPage_HeadingsAreH2()
     {
         await OrderPages.GoToSolutionSummaryPageAsync("AccuRx");
-
-        // Jump to the Interoperability section of the solution page
         await Page.GetByRole(AriaRole.Link, new() { Name = "Interoperability" }).ClickAsync();
 
         await AssertHeadingLevelAsync("NHS assured integrations", 2);

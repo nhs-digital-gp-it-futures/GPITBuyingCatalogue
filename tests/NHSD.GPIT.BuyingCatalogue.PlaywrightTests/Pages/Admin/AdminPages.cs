@@ -293,7 +293,7 @@ public class AdminPages
     
     public async Task GoToAddHostingTypeAsync(string solutionName)
     {
-        await GoToSolutionEditAsync(solutionName);
+        await ReturnToSolutionEditAsync(solutionName);
         await OpenSectionAsync("Hosting type");
         await _page.GetByRole(AriaRole.Heading, new() { Name = "Hosting type" }).WaitForAsync();
         await _page.GetByRole(AriaRole.Link, new() { Name = "Add a hosting type" }).ClickAsync();
