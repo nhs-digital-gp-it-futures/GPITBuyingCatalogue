@@ -24,20 +24,27 @@ jobs:
     pool:
       vmImage: 'ubuntu-latest'
     steps:
-      - task: gitversion/setup@0
+      - checkout: self
+        fetchDepth: 0
+        fetchTags: true
+
+      - task: UseDotNet@2
+        inputs:
+          packageType: sdk
+          version: $(dotnetVersion)
+
+      - task: gitversion-setup@5.0.0
         displayName: Setup GitVersion
         inputs:
-          versionSpec: '5.x'
+          versionSpec: '7.0.x'
 
-      - task: gitversion/execute@0
+      - task: gitversion-execute@5.0.0
         displayName: Execute GitVersion
         name: version
 
-      - script: echo "##vso[task.setvariable variable=semVer;isOutput=true]$(version.SemVer)"
+      - bash: |
+          echo "##vso[task.setvariable variable=semVer;isOutput=true]$(version.semVer)"
         name: setVersionStep
-
-      - script: echo semVer $(setVersionStep.semVer)
-        name: echovar
 
   - job: runTests
     displayName: Run Tests
