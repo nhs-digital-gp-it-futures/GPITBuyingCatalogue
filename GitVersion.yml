@@ -1,5 +1,5 @@
-mode: Mainline
-branches: {}
-ignore:
-  sha: []
-merge-message-formats: {}
+workflow: GitFlow/v1
+calculation:
+  strategies:
+    - ConfiguredNextVersion
+    - Mainline
