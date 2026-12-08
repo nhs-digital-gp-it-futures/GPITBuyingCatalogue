@@ -18,6 +18,7 @@
         @if (Model.AssociatedServices.Any())
         {
             <nhs-fieldset-form-container asp-for="@Model.AssociatedServices">
+                <legend name="Associated Services"></legend>
                 <nhs-table data-test-id="associated-services-table" label-text="Associated services available">
                     <nhs-table-column>
                         ID
