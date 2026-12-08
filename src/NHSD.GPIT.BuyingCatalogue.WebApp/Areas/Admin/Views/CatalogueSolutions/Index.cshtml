@@ -38,8 +38,9 @@
         <form method="post">
             <input type="hidden" asp-for="SearchTerm"/>
             <nhs-expander label-text="Filter catalogue solutions">
-                <nhs-fieldset-form-label asp-for="@Model"
-                                         label-hint="Select one option.">
+                <nhs-fieldset-form-label asp-for="@Model"                                       
+                                        label-hint="Select one option.">
+                    <legend name="Filter options"></legend>
                     <nhs-radio-buttons asp-for="SelectedPublicationStatus"
                                        values="@Model.PublicationStatuses.Cast<object>()"
                                        value-name="EnumMemberName"

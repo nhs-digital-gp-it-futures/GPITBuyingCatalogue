@@ -18,6 +18,7 @@
             {
                 <div class="nhsuk-form-group">
                     <nhs-fieldset-form-label asp-for="@Model">
+                        <legend name="Hosting Type options"></legend>
                         <nhs-radio-buttons asp-for="SelectedHostingType"
                                            values="@Model.HostingTypesToAddRadioItems"
                                            value-name="Value"
