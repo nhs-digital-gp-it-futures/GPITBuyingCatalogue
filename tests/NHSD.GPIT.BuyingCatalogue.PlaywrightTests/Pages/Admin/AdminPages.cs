@@ -17,6 +17,7 @@ public class AdminPages
     private readonly ITestOutputHelper _output;
     private readonly AdminTestData _data;
     private readonly string _baseUrl;
+    private readonly IPage _page;
 
     public LoginPage Login { get; }
     public AdminDashboardPage Dashboard { get; }
@@ -48,6 +49,7 @@ public class AdminPages
         _output = output;
         _data = data;
         _baseUrl = baseUrl;
+        _page = page;
 
         Login = new LoginPage(page);
         Dashboard = new AdminDashboardPage(page);
@@ -218,5 +220,140 @@ public class AdminPages
             data.SlaSupportType, data.SlaServiceType, data.SlaServiceLevel, data.SlaHowMeasured);
         await AddSolution.PublishSolutionAsync();
         await ManageSolutions.AssertSolutionExistsAsync(data.SolutionName);
+    }
+
+    public async Task GoToAddFlatListPriceAsync(string solutionName)
+    {
+        await GoToListPriceTypeAsync(solutionName);
+        await _page.GetByRole(AriaRole.Radio, new() { Name = "Flat price" }).CheckAsync();
+        await _page.GetByRole(AriaRole.Button, new() { Name = "Save and continue" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Add a flat list price" }).WaitForAsync();
+    }
+
+    public async Task GoToAddTieredListPriceAsync(string solutionName)
+    {
+        await GoToListPriceTypeAsync(solutionName);
+        await _page.GetByRole(AriaRole.Radio, new() { Name = "Tiered price" }).CheckAsync();
+        await _page.GetByRole(AriaRole.Button, new() { Name = "Save and continue" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Add a tiered list price" }).WaitForAsync();
+    }
+
+    public async Task GoToEditFlatListPriceAsync(string solutionName)
+    {
+        await ReturnToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("List price");
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "List price" }).WaitForAsync();
+        await _page.GetByRole(AriaRole.Link, new() { Name = "Edit price" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Edit a flat list price" }).WaitForAsync();
+    }
+
+    public async Task GoToStandardDetailsAsync(string solutionName)
+    {
+        await ReturnToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("Standards");
+        await _page.GetByRole(AriaRole.Row, new() { Name = "Business Continuity & Disaster Recovery" })
+            .GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Business Continuity & Disaster Recovery status" }).WaitForAsync();
+    }
+
+    public async Task GoToServiceLevelAgreementAsync(string solutionName)
+    {
+        await ReturnToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("Service Level Agreement");
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Service Level Agreement" }).WaitForAsync();
+    }
+
+    public async Task GoToServiceAvailabilityTimesAsync(string solutionName)
+    {
+        await GoToServiceLevelAgreementAsync(solutionName);
+        await _page.GetByRole(AriaRole.Link, new() { Name = "Add availability times" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Service availability times" }).WaitForAsync();
+    }
+
+    public async Task GoToSupportContactDetailsAsync(string solutionName)
+    {
+        await GoToServiceLevelAgreementAsync(solutionName);
+        await _page.GetByRole(AriaRole.Link, new() { Name = "Add contact details" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Support contact details" }).WaitForAsync();
+    }
+
+    public async Task GoToServiceLevelsAsync(string solutionName)
+    {
+        await GoToServiceLevelAgreementAsync(solutionName);
+        await _page.GetByRole(AriaRole.Link, new() { Name = "Add service levels" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Service levels" }).WaitForAsync();
+    }
+
+    public async Task GoToManageSolutionsFilterAsync()
+    {
+        await Dashboard.GoToManageCatalogueSolutionsAsync();
+        await ManageSolutions.AssertOnPageAsync();
+        await _page.Locator("summary").Filter(new() { HasText = "Filter catalogue solutions" }).ClickAsync();
+    }
+    
+    public async Task GoToAddHostingTypeAsync(string solutionName)
+    {
+        await ReturnToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("Hosting type");
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Hosting type" }).WaitForAsync();
+        await _page.GetByRole(AriaRole.Link, new() { Name = "Add a hosting type" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Add a hosting type" }).WaitForAsync();
+    }
+
+    public async Task GoToPublicCloudHostingAsync(string solutionName)
+    {
+        await ReturnToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("Hosting type");
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Hosting type" }).WaitForAsync();
+        await _page.GetByRole(AriaRole.Row, new() { Name = "Public cloud" })
+            .GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Public cloud hosting" }).WaitForAsync();
+    }
+
+    public async Task GoToListPriceTypeAsync(string solutionName)
+    {
+        await ReturnToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("List price");
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "List price" }).WaitForAsync();
+        await _page.GetByRole(AriaRole.Link, new() { Name = "Add a list price" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "List price type" }).WaitForAsync();
+    }
+
+    public async Task GoToSolutionInteroperabilityAsync(string solutionName)
+    {
+        await GoToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("Interoperability");
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Interoperability" }).WaitForAsync();
+    }
+
+    public async Task GoToSolutionAssociatedServicesAsync(string solutionName)
+    {
+        await GoToSolutionEditAsync(solutionName);
+        await OpenSectionAsync("Associated Services");
+        await _page.GetByRole(AriaRole.Heading, new() { Name = "Associated services" }).WaitForAsync();
+    }
+
+    // --- Accessibility navigation: shared helpers
+    private async Task GoToSolutionEditAsync(string solutionName)
+    {
+        await Dashboard.GoToManageCatalogueSolutionsAsync();
+        await ManageSolutions.AssertOnPageAsync();
+        await _page.GetByRole(AriaRole.Row, new() { Name = solutionName })
+            .GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = solutionName }).WaitForAsync();
+    }
+
+    private async Task OpenSectionAsync(string section)
+    {
+        await _page.GetByRole(AriaRole.Row, new() { Name = section })
+            .GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+    }
+
+    private async Task ReturnToSolutionEditAsync(string solutionName)
+    {
+        await _page.GetByRole(AriaRole.Link, new() { Name = "Catalogue solutions", Exact = true }).ClickAsync();
+        await _page.GetByRole(AriaRole.Row, new() { Name = solutionName })
+            .GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+        await _page.GetByRole(AriaRole.Heading, new() { Name = solutionName }).WaitForAsync();
     }
 }
