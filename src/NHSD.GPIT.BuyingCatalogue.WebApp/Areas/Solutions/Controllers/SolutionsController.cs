@@ -129,7 +129,7 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.Areas.Solutions.Controllers
         {
             var currentPageUrl = new UriBuilder(HttpContext.Request.Headers.Referer.ToString())
             {
-                Path = Url.Action(nameof(Index), typeof(SolutionsController).ControllerName()),
+                Path = Url.Action(nameof(Index), typeof(SolutionsController).ControllerName()) ?? string.Empty,
             };
 
             var results = await solutionsFilterService.GetSolutionsBySearchTerm(search);
