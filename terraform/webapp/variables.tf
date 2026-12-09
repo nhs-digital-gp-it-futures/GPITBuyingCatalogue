@@ -117,12 +117,6 @@ variable "enable_virtualnet_rg_delete_lock" {
   default     = false
 }
 
-variable "enable_app_gateway_rg_delete_lock" {
-  description = "Whether to create the application gateway resource group delete lock."
-  type        = bool
-  default     = false
-}
-
 variable "enable_log_analytics_rg_delete_lock" {
   description = "Whether to create the Log Analytics resource group delete lock."
   type        = bool

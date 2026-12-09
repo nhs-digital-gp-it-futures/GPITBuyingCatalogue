@@ -94,14 +94,6 @@ resource "azurerm_resource_group" "app-gateway" {
   }
 }
 
-resource "azurerm_management_lock" "app_gateway_rg_delete_lock" {
-  count      = var.enable_app_gateway_rg_delete_lock ? 1 : 0
-  name       = "${var.project}-${var.environment}-rg-appgateway-delete-protection"
-  scope      = azurerm_resource_group.app-gateway.id
-  lock_level = "CanNotDelete"
-  notes      = "Prevents accidental deletion of the app gateway resource group and its resources."
-}
-
 resource "azurerm_resource_group" "log-analytics" {
   name     = "${var.project}-${var.environment}-rg-log-analytics"
   location = var.region
@@ -143,11 +135,6 @@ moved {
 moved {
   from = azurerm_management_lock.virtualnet_rg_delete_lock
   to   = azurerm_management_lock.virtualnet_rg_delete_lock[0]
-}
-
-moved {
-  from = azurerm_management_lock.app_gateway_rg_delete_lock
-  to   = azurerm_management_lock.app_gateway_rg_delete_lock[0]
 }
 
 moved {
