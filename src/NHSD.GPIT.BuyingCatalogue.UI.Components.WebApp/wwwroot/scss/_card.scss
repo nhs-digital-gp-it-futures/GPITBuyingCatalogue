@@ -42,12 +42,10 @@
 }
 
 .nhs-card-v2__footer {
-    margin-top: 16px;
-    min-height: 50px;  
+    margin-top: 8px;      // was 16px
+    min-height: auto;     // was 50px
+    padding-top: 0;
+    padding-bottom: 0;    // add this
     display: flex;
     align-items: center;
-    padding-right: 32px;
-    padding-left: 32px;
-    background-color: #fafafa;
-    padding-top: 0px;
 }
