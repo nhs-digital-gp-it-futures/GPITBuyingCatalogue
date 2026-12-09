@@ -19,3 +19,12 @@ recaptcha_secret_key        = "$(tf_recaptcha_secret_key)"
 pjtcode                     = "gpit"
 project                     = "gpitfutures"
 calloff_terms_url           = "$(call_off_terms_url)"
+
+enable_webapp_rg_delete_lock         = true
+enable_sql_server_rg_delete_lock     = true
+enable_storageaccount_rg_delete_lock = true
+enable_app_insights_rg_delete_lock   = true
+enable_virtualnet_rg_delete_lock     = true
+enable_app_gateway_rg_delete_lock    = true
+enable_log_analytics_rg_delete_lock  = true
+enable_keyvault_rg_delete_lock       = true

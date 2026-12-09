@@ -45,3 +45,9 @@ variable "log_analytics_workspace_id" {
 variable "core_log_analytics_workspace_id" {
   type = string
 }
+
+variable "enable_keyvault_rg_delete_lock" {
+  description = "Whether to create the Key Vault resource group delete lock."
+  type        = bool
+  default     = false
+}
