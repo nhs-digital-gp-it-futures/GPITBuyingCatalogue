@@ -1,5 +1,6 @@
 ﻿using Microsoft.Playwright;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Pages.Base;
+using static Microsoft.Playwright.Assertions;
 
 namespace NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Pages.Ordering.StepTwo;
 
@@ -43,6 +44,29 @@ public class FundingSourcesPage : BasePage
         }
 
         await AssertHeadingAsync("Funding sources");
+        await ClickSaveAndContinueAsync();
+    }
+
+    // Funds every item that still shows a Start link, whichever items the page lists.
+    public async Task SelectFundingForOutstandingItemsAsync(string fundingType)
+    {
+        await AssertHeadingAsync("Funding sources");
+
+        var startLinks = Page.GetByRole(AriaRole.Row)
+            .GetByRole(AriaRole.Link, new() { Name = "Start", Exact = true });
+
+        // Count once up front so a failed save can't loop forever
+        var outstanding = await startLinks.CountAsync();
+
+        for (var i = 0; i < outstanding; i++)
+        {
+            await startLinks.First.ClickAsync();
+            await Page.GetByRole(AriaRole.Radio, new() { Name = fundingType }).CheckAsync();
+            await ClickSaveAndContinueAsync();
+            await AssertHeadingAsync("Funding sources");
+        }
+
+        await Expect(startLinks).ToHaveCountAsync(0);
         await ClickSaveAndContinueAsync();
     }
 }

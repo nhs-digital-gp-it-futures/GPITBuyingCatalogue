@@ -246,9 +246,7 @@ public class OrderTests : BaseTest
             existingAdditionalService: AdditionalService,
             newAdditionalService: NewAdditionalService,
             newAssociatedService: AssociatedService);
-        await OrderPages.AmendDeliveryAndFundingAsync(
-            newAdditionalService: NewAdditionalService,
-            newAssociatedService: AssociatedService);
+        await OrderPages.AmendDeliveryAndFundingAsync();
         await OrderPages.StepThreeCompleteContractAsync(associatedService: AssociatedService);
         await OrderPages.StepFourReviewAndCompleteOrderAsync(isAmendment: true);
     }
