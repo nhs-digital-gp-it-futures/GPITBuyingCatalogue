@@ -25,6 +25,5 @@ enable_sql_server_rg_delete_lock     = true
 enable_storageaccount_rg_delete_lock = true
 enable_app_insights_rg_delete_lock   = true
 enable_virtualnet_rg_delete_lock     = true
-enable_app_gateway_rg_delete_lock    = true
 enable_log_analytics_rg_delete_lock  = true
 enable_keyvault_rg_delete_lock       = true
