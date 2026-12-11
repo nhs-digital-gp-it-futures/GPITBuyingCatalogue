@@ -10,7 +10,7 @@ WORKDIR /app
 EXPOSE 80
 EXPOSE 443
 
-FROM node:25-alpine3.25 AS node
+FROM node:24-alpine3.25 AS node
 RUN apk update && apk upgrade && rm -rf /var/cache/apk/*
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine3.25 AS build
