@@ -121,9 +121,13 @@ class suggestionSearchConfig {
     }
 
     addFormEvents() {
-        this.form.addEventListener('keyup', function (keyboardEvent) {
-            if (keyboardEvent.key === 'Enter' && document.activeElement.id === this.modelId)
-                this.form.submit();
+        this.form.addEventListener('keydown', (keyboardEvent: KeyboardEvent) => {
+            if (keyboardEvent.key === 'Enter'
+                && !keyboardEvent.isComposing
+                && keyboardEvent.target === document.getElementById(this.modelId)) {
+                keyboardEvent.preventDefault();
+                this.form.requestSubmit();
+            }
         });
     }
 

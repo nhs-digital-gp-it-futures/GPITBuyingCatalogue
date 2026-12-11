@@ -43,10 +43,16 @@ resource "azurerm_log_analytics_workspace" "log_analytics" {
 }
 
 resource "azurerm_management_lock" "function_app_rg_delete_lock" {
+  count      = var.enable_function_app_rg_delete_lock ? 1 : 0
   name       = "${local.project_environment}-rg-functionapp-delete-protection"
   scope      = azurerm_resource_group.function_app_rg.id
   lock_level = "CanNotDelete"
   notes      = "Prevents accidental deletion of the functionapp resource group and its resources."
+}
+
+moved {
+  from = azurerm_management_lock.function_app_rg_delete_lock
+  to   = azurerm_management_lock.function_app_rg_delete_lock[0]
 }
 
 resource "azurerm_virtual_network" "function_app_vnet" {
