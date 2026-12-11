@@ -14,6 +14,8 @@ resource "azurerm_role_assignment" "keyvault_aad_access" {
 }
 
 resource "azurerm_role_assignment" "keyvault_core_pipeline_access" {
+  count = var.environment != "dev" ? 1 : 0
+
   scope                = var.keyvault_core_id
   role_definition_name = "Key Vault Administrator"
   principal_id         = data.azurerm_client_config.current.object_id
