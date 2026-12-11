@@ -11,48 +11,55 @@
                         caption = "@Model.Name"
                         advice="Review the information for this supplier defined Epic or edit the details already added." />
 
-        <h4>Supplier defined Epic details</h4>
-        <nhs-table>
-            <nhs-table-row-container>
-                <nhs-table-cell><b>Capabilities</b></nhs-table-cell>
-                <nhs-table-cell>@Model.CapabilityList</nhs-table-cell>
-                <nhs-table-cell>
-                    <a asp-controller="@(typeof(SupplierDefinedEpicsController).ControllerName())"
-                       asp-action="@nameof(SupplierDefinedEpicsController.EditCapabilities)"
-                       asp-route-epicId="@Model.Id">Edit</a>
-                </nhs-table-cell>
-            </nhs-table-row-container>
-            <nhs-table-row-container>
-                <nhs-table-cell><b>Name</b></nhs-table-cell>
-                <nhs-table-cell>@Model.Name</nhs-table-cell>
-                <nhs-table-cell>
-                    <a asp-controller="@(typeof(SupplierDefinedEpicsController).ControllerName())"
-                       asp-action="@nameof(SupplierDefinedEpicsController.EditSupplierDefinedEpicDetails)"
-                       asp-route-epicId="@Model.Id">Edit</a>
-                </nhs-table-cell>
-            </nhs-table-row-container>
-            <nhs-table-row-container>
-                <nhs-table-cell><b>Description</b></nhs-table-cell>
-                <nhs-table-cell>@Model.Description</nhs-table-cell>
-                <nhs-table-cell>
-                    <a asp-controller="@(typeof(SupplierDefinedEpicsController).ControllerName())"
-                       asp-action="@nameof(SupplierDefinedEpicsController.EditSupplierDefinedEpicDetails)"
-                       asp-route-epicId="@Model.Id">Edit</a>
-                </nhs-table-cell>
-            </nhs-table-row-container>
-            <nhs-table-row-container>
-                <nhs-table-cell><b>Status</b></nhs-table-cell>
-                <nhs-table-cell>
-                    <nhs-tag colour="@GetTagColour(Model.IsActive.Value)"
-                             text="@GetTagText(Model.IsActive.Value)" />
-                </nhs-table-cell>
-                <nhs-table-cell>
-                    <a asp-controller="@(typeof(SupplierDefinedEpicsController).ControllerName())"
-                       asp-action="@nameof(SupplierDefinedEpicsController.EditSupplierDefinedEpicDetails)"
-                       asp-route-epicId="@Model.Id">Edit</a>
-                </nhs-table-cell>
-            </nhs-table-row-container>
-        </nhs-table>
+        <h2>Supplier defined Epic details</h2>
+<nhs-table data-test-id="epic-details-table" label-text="Supplier defined Epic details">
+    <nhs-table-column>Field</nhs-table-column>
+    <nhs-table-column>Value</nhs-table-column>
+    <nhs-table-column>Action</nhs-table-column>
+
+    <nhs-table-row-container>
+        <nhs-table-cell>Capabilities</nhs-table-cell>
+        <nhs-table-cell>@Model.CapabilityList</nhs-table-cell>
+        <nhs-table-cell>
+            <a asp-controller="@(typeof(SupplierDefinedEpicsController).ControllerName())"
+               asp-action="@nameof(SupplierDefinedEpicsController.EditCapabilities)"
+               asp-route-epicId="@Model.Id">Edit</a>
+        </nhs-table-cell>
+    </nhs-table-row-container>
+
+    <nhs-table-row-container>
+        <nhs-table-cell>Name</nhs-table-cell>
+        <nhs-table-cell>@Model.Name</nhs-table-cell>
+        <nhs-table-cell>
+            <a asp-controller="@(typeof(SupplierDefinedEpicsController).ControllerName())"
+               asp-action="@nameof(SupplierDefinedEpicsController.EditSupplierDefinedEpicDetails)"
+               asp-route-epicId="@Model.Id">Edit</a>
+        </nhs-table-cell>
+    </nhs-table-row-container>
+
+    <nhs-table-row-container>
+        <nhs-table-cell>Description</nhs-table-cell>
+        <nhs-table-cell>@Model.Description</nhs-table-cell>
+        <nhs-table-cell>
+            <a asp-controller="@(typeof(SupplierDefinedEpicsController).ControllerName())"
+               asp-action="@nameof(SupplierDefinedEpicsController.EditSupplierDefinedEpicDetails)"
+               asp-route-epicId="@Model.Id">Edit</a>
+        </nhs-table-cell>
+    </nhs-table-row-container>
+
+    <nhs-table-row-container>
+        <nhs-table-cell>Status</nhs-table-cell>
+        <nhs-table-cell>
+            <nhs-tag colour="@GetTagColour(Model.IsActive.Value)"
+                     text="@GetTagText(Model.IsActive.Value)" />
+        </nhs-table-cell>
+        <nhs-table-cell>
+            <a asp-controller="@(typeof(SupplierDefinedEpicsController).ControllerName())"
+               asp-action="@nameof(SupplierDefinedEpicsController.EditSupplierDefinedEpicDetails)"
+               asp-route-epicId="@Model.Id">Edit</a>
+        </nhs-table-cell>
+    </nhs-table-row-container>
+</nhs-table>
 
         <vc:nhs-anchor-button text="Save and continue"
                                  type="Primary"
