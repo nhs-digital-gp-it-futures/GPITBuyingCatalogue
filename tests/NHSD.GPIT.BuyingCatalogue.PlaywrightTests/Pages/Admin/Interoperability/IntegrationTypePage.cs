@@ -13,6 +13,10 @@ public class IntegrationTypePage : BasePage
     public async Task AssertOnPageAsync(string integrationType) =>
         await AssertHeadingAsync($"{integrationType} Integration types");
 
+    public async Task GoToEditAsync(string name) =>
+                                await Page.GetByRole(AriaRole.Row, new() { Name = name })
+                                .GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
+
     public async Task GoToAddNewAsync() => await AddNewLink.ClickAsync();
 
     public async Task GoBackAsync() => await GoBackLink.ClickAsync();

@@ -217,4 +217,36 @@ public class AccessibilityTests : BaseTest
         await AssertHeadingLevelAsync("NHS assured integrations", 2);
         await AssertHeadingLevelAsync("Supplier asserted integrations", 2);
     }
+
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task SupplierIntegrations_NoRedundantLinks()
+    {
+        await AdminPages.LoginAsAdminAsync();
+
+        await AdminPages.GoToAddIntegrationTypeAsync("IM1");
+        await AssertNoRedundantLinksAsync();
+
+        await AdminPages.GoToAdminDashboardAsync();
+        await AdminPages.GoToEditIntegrationTypeAsync("IM1", "Bulk");
+        await AssertNoRedundantLinksAsync();
+    }
+
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task ManageContractingVehicles_NoRedundantLinks()
+    {
+        await AdminPages.LoginAsAdminAsync();
+
+        await AdminPages.GoToEditContractingVehicleAsync("Advanced Telephony");
+        await AssertNoRedundantLinksAsync();
+
+        await AdminPages.GoToExpireContractingVehicleAsync();
+        await AssertNoRedundantLinksAsync();
+        await AssertHeadingLevelsNotSkippedAsync();
+
+        await AdminPages.GoToAdminDashboardAsync();
+        await AdminPages.GoToEditIntegrationTypeAsync("IM1", "Bulk");
+        await AssertNoRedundantLinksAsync();
+    }
 }
