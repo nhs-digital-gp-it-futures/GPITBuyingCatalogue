@@ -147,12 +147,14 @@
                 <nhs-button-group>
 
                     <vc:nhs-anchor-button text="Save for later"
-                                             url="@Model.BackLink"
-                                             type="Secondary" />
-                </nhs-button-group>
+                                          url="@Model.BackLink"
+                                          type="Secondary" />
 
-                <vc:nhs-delete-button url="@Url.Action(nameof(DeleteOrderController.DeleteOrder), typeof(DeleteOrderController).ControllerName(), new { Model.InternalOrgId, Model.CallOffId })"
-                                      text="@Model.DeleteButtonTitle" />
+                    <a class="nhsuk-link"
+                       href="@Url.Action(nameof(DeleteOrderController.DeleteOrder), typeof(DeleteOrderController).ControllerName(), new { Model.InternalOrgId, Model.CallOffId })">
+                        @Model.DeleteButtonTitle
+                    </a>
+                </nhs-button-group>
             }
 
             @if (Model.LastUpdated is not null
