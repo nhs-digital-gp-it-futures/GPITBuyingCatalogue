@@ -20,3 +20,10 @@ resource "azurerm_role_assignment" "keyvault_core_pipeline_access" {
   role_definition_name = "Key Vault Administrator"
   principal_id         = data.azurerm_client_config.current.object_id
 }
+
+resource "azurerm_role_assignment" "keyvault_webapp_access" {
+  scope                = azurerm_key_vault.keyvault.id
+  role_definition_name = "Key Vault Crypto User"
+  principal_id         = var.web_app_identity
+  principal_type       = "ServicePrincipal"
+}

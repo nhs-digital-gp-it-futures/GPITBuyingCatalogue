@@ -15,6 +15,7 @@ module "keyvault" {
   kv_access_group                 = var.kv_access_group
   enable_keyvault_rg_delete_lock  = var.enable_keyvault_rg_delete_lock
   log_analytics_workspace_id      = azurerm_log_analytics_workspace.log_analytics.id
+  web_app_identity                = azurerm_user_assigned_identity.web_app_identity.principal_id
   core_log_analytics_workspace_id = (
     local.core_env != "dev"
     ? azurerm_log_analytics_workspace.core_keyvault[0].id
