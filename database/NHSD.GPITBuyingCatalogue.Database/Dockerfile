@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine3.24 AS dacpacbuild
+FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine3.25 AS dacpacbuild
 RUN apk update && apk upgrade && rm -rf /var/cache/apk/*
 WORKDIR /dacpac
 COPY database/NHSD.GPITBuyingCatalogue.Database .
