@@ -370,6 +370,13 @@ public class AdminPages
         await Expect(_page.GetByRole(AriaRole.Heading, new() { Name = "Are you sure you want to mark this framework as expired?" })).ToBeVisibleAsync();
     }
 
+    public async Task GoToAdminDashboardAsync()
+    {
+        _output.WriteLine("Go to admin dashboard");
+        await _page.GetByRole(AriaRole.Link, new() { Name = "Home", Exact = true }).ClickAsync();
+        await Expect(_page.GetByRole(AriaRole.Heading, new() { Name = "Buying Catalogue admin" })).ToBeVisibleAsync();
+    }
+
     // --- Accessibility navigation: shared helpers
     private async Task GoToSolutionEditAsync(string solutionName)
     {
@@ -392,12 +399,5 @@ public class AdminPages
         await _page.GetByRole(AriaRole.Row, new() { Name = solutionName })
             .GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
         await _page.GetByRole(AriaRole.Heading, new() { Name = solutionName }).WaitForAsync();
-    }
-
-    public async Task GoToAdminDashboardAsync()
-    {
-        _output.WriteLine("Go to admin dashboard");
-        await _page.GetByRole(AriaRole.Link, new() { Name = "Home", Exact = true }).ClickAsync();
-        await Expect(_page.GetByRole(AriaRole.Heading, new() { Name = "Buying Catalogue admin" })).ToBeVisibleAsync();
     }
 }
