@@ -17,6 +17,7 @@
                 <input type="hidden" asp-for="CatalogueItemName" />
 
                 <nhs-fieldset-form-label asp-for="SelectedCataloguePriceType">
+                    <legend name="List Price Types"></legend>
                     <nhs-radio-buttons asp-for="SelectedCataloguePriceType"
                                         values="@Model.AvailableListPriceTypes.Cast<object>()"
                                         display-name="Text"

@@ -8,6 +8,7 @@ using AutoFixture.Xunit2;
 using FluentAssertions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.AspNetCore.Routing;
 using NHSD.GPIT.BuyingCatalogue.EntityFramework.Catalogue.Models;
 using NHSD.GPIT.BuyingCatalogue.EntityFramework.Ordering.Models;
@@ -244,7 +245,13 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.UnitTests.Areas.Solutions.Controllers
             [Frozen] ISolutionsFilterService mockService,
             SolutionsController controller)
         {
-            mockService.GetSolutionsBySearchTerm(search, Arg.Any<int>(), SolutionType.GPIT).Returns(searchResults);
+            const string catalogueSolutionsPath = "/catalogue-solutions";
+            controller.Url.Action(Arg.Is<UrlActionContext>(x =>
+                x.Action == nameof(SolutionsController.Index)
+                && x.Controller == typeof(SolutionsController).ControllerName()))
+                .Returns(catalogueSolutionsPath);
+
+            mockService.GetSolutionsBySearchTerm(search, Arg.Any<int>()).Returns(searchResults);
 
             var context = new DefaultHttpContext();
             context.HttpContext.Request.Headers.Referer = uri.ToString();
@@ -254,7 +261,10 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.UnitTests.Areas.Solutions.Controllers
                 HttpContext = context,
             };
 
-            var currentPageUrl = new UriBuilder(uri.ToString());
+            var currentPageUrl = new UriBuilder(uri.ToString())
+            {
+                Path = catalogueSolutionsPath,
+            };
             var expectedResults = searchResults.Select(r =>
                 new HtmlEncodedSuggestionSearchResult(
                     r.Title,

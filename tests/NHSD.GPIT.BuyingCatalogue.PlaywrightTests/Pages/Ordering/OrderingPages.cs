@@ -540,21 +540,13 @@ public class OrderingPages
         await AmendItems.SaveAndContinueAsync();
     }
 
-    public async Task AmendDeliveryAndFundingAsync(
-        string newAdditionalService = "",
-        string newAssociatedService = "")
+    public async Task AmendDeliveryAndFundingAsync()
     {
         _output.WriteLine("Amend: delivery dates and funding");
 
         await PlannedDeliveryDates.NavigateAsync();
         await PlannedDeliveryDates.EnterDeliveryDateAsync(_data.DeliveryDay, _data.DeliveryMonth, _data.DeliveryYear);
-
-        // Only the new items need funding; the existing items keep their funding from the original order
-        var newItems = new List<string>();
-        if (!string.IsNullOrWhiteSpace(newAdditionalService)) newItems.Add(newAdditionalService);
-        if (!string.IsNullOrWhiteSpace(newAssociatedService)) newItems.Add(newAssociatedService);
-
         await FundingSources.NavigateAsync();
-        await FundingSources.SelectFundingForSourcesAsync(_data.FundingType, newItems.ToArray());
+        await FundingSources.SelectFundingForOutstandingItemsAsync(_data.FundingType);
     }
 }

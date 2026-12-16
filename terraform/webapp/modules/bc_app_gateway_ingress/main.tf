@@ -13,7 +13,7 @@ resource "azurerm_application_gateway" "app_gateway" {
 
   custom_error_configuration {
     status_code           = "HttpStatus502"
-    custom_error_page_url = "https://gpitfuturesappgwcontent.z33.web.core.windows.net/index-v2.html"
+    custom_error_page_url = "https://gpitfuturesappgwcontent.z33.web.core.windows.net/index.html"
   }
 
   custom_error_configuration {
@@ -157,23 +157,5 @@ resource "azurerm_application_gateway" "app_gateway" {
 
   lifecycle {
     ignore_changes = [ ]
-  }
-}
-
-resource "azurerm_monitor_diagnostic_setting" "app_gateway" {
-  count = var.use_app_gateway ? 1 : 0
-
-  name               = "${local.gateway_name}-diagnostics"
-  target_resource_id = azurerm_application_gateway.app_gateway[count.index].id
-
-  log_analytics_workspace_id     = var.log_analytics_workspace_id
-  log_analytics_destination_type = "Dedicated"
-
-  enabled_log {
-    category_group = "allLogs"
-  }
-
-  enabled_metric {
-    category = "AllMetrics"
   }
 }

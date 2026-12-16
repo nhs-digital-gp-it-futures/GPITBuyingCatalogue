@@ -6,22 +6,20 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.Extensions
     public static class StringExtensions
     {
         private static readonly string[] Numbers =
-        {
+        [
             "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-        };
+        ];
 
         public static bool ContainsIgnoreCase(this string input, char value)
         {
-            if (input is null)
-                throw new ArgumentNullException(nameof(input));
+            ArgumentNullException.ThrowIfNull(input);
 
             return input.Contains(value, StringComparison.OrdinalIgnoreCase);
         }
 
         public static bool ContainsIgnoreCase(this string input, string value)
         {
-            if (input is null)
-                throw new ArgumentNullException(nameof(input));
+            ArgumentNullException.ThrowIfNull(input);
 
             return input.Contains(value, StringComparison.OrdinalIgnoreCase);
         }
@@ -41,7 +39,7 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.Extensions
         }
 
         public static string FormatForComparison(this string value) =>
-            new(value.Where(c => !char.IsWhiteSpace(c)).ToArray());
+            new([.. value.Where(c => !char.IsWhiteSpace(c))]);
 
         public static bool EqualsIgnoreWhiteSpace(this string a, string b) =>
             a.FormatForComparison().EqualsIgnoreCase(b.FormatForComparison());

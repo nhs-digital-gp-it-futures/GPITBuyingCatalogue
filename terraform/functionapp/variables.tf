@@ -37,3 +37,9 @@ variable "trud_item_id" {
 variable "infrastructure_subscription_id" {
   type = string
 }
+
+variable "enable_function_app_rg_delete_lock" {
+  description = "Whether to create the function app resource group delete lock."
+  type        = bool
+  default     = false
+}

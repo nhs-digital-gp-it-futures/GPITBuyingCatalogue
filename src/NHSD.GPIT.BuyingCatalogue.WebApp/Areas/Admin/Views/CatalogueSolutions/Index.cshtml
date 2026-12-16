@@ -42,6 +42,7 @@
             <nhs-expander label-text="@($"Filter {Model.SolutionType.AsString(EnumFormat.DisplayName)} solutions")">
                 <nhs-fieldset-form-label asp-for="@Model"
                                          label-hint="Select one option.">
+                    <legend name="Filter options"></legend>
                     <nhs-radio-buttons asp-for="SelectedPublicationStatus"
                                        values="@Model.PublicationStatuses.Cast<object>()"
                                        value-name="EnumMemberName"

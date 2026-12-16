@@ -24,5 +24,12 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.UnitTests.Extensions
 
             user.GetDisplayName().Should().Be("Bob Smith");
         }
+
+        [Fact]
+        public static void GetRoleName_NullUser_ThrowsExceptions()
+        {
+            AspNetUser user = null;
+            Assert.Throws<ArgumentNullException>(() => user.GetRoleName());
+        }
     }
 }

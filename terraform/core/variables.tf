@@ -15,3 +15,9 @@ variable "subscription_id" {
   type      = string
   sensitive = true
 }
+
+variable "enable_general_rg_delete_lock" {
+  description = "Whether to create the core resource group delete lock."
+  type        = bool
+  default     = false
+}

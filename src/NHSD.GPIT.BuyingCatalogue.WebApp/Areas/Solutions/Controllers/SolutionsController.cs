@@ -148,8 +148,10 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.Areas.Solutions.Controllers
         [HttpGet("search-suggestions/{solutionType}")]
         public async Task<IActionResult> FilterSearchSuggestions([FromQuery] string search, [FromRoute] SolutionType solutionType)
         {
-            var currentPageUrl = new UriBuilder(HttpContext.Request.Headers.Referer.ToString());
-            var results = await solutionsFilterService.GetSolutionsBySearchTerm(search, solutionType: solutionType);
+            var currentPageUrl = new UriBuilder(HttpContext.Request.Headers.Referer.ToString())
+            {
+                Path = Url.Action(nameof(Index), typeof(SolutionsController).ControllerName()) ?? string.Empty,
+            };
 
             return Json(
                 results.Select(

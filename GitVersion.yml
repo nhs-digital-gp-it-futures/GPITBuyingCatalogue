@@ -1,5 +1,6 @@
-mode: Mainline
-branches: {}
-ignore:
-  sha: []
-merge-message-formats: {}
+workflow: GitFlow/v1
+calculation:
+  branches:
+    pull-request:
+      tracks-release-branches: true
+      increment: None
