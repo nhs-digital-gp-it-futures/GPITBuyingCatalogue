@@ -18,4 +18,8 @@ public class ManageContractingVehiclesPage : BasePage
         var row = Page.GetByRole(AriaRole.Row).Filter(new() { HasText = name });
         await row.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 5000 });
     }
+
+    public async Task GoToEditAsync(string name) =>
+                                    await Page.GetByRole(AriaRole.Row, new() { Name = name })
+                                    .GetByRole(AriaRole.Link, new() { Name = "Edit" }).ClickAsync();
 }

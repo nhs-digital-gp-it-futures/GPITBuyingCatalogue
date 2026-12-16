@@ -122,6 +122,25 @@ public abstract class BaseTest : IAsyncLifetime
         }
     }
 
+    // Asserts no redundant link
+    protected async Task AssertNoRedundantLinksAsync()
+    {
+        var duplicated = await Page.EvaluateAsync<string[]>(@"() => {
+        const links = Array.from(document.querySelectorAll('a[href]'));
+        const hits = [];
+        for (let i = 0; i < links.length - 1; i++) {
+            if (links[i].href && links[i].href === links[i + 1].href) {
+                hits.push(links[i].href);
+            }
+        }
+        return hits;
+            }");
+
+        Assert.True(duplicated.Length == 0,
+            $"WAVE: redundant link" +
+            $"Duplicated: {string.Join(", ", duplicated)}");
+    }
+
     // Asserts a heading with the given text is at the expected level (e.g. 2 for h2).
     protected async Task AssertHeadingLevelAsync(string headingText, int expectedLevel)
     {
