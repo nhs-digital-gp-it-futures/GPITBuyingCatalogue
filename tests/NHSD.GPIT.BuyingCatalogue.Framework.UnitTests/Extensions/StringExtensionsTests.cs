@@ -1,5 +1,6 @@
 ﻿using System;
 using FluentAssertions;
+using NHSD.GPIT.BuyingCatalogue.EntityFramework.Users.Models;
 using NHSD.GPIT.BuyingCatalogue.Framework.Extensions;
 using Xunit;
 
@@ -16,6 +17,13 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.UnitTests.Extensions
             "Diogenes".ContainsIgnoreCase(value).Should().Be(expectedResult);
         }
 
+        [Fact]
+        public static void ContainsIgnoreCase_Char_NullString_ThrowsExceptions()
+        {
+            string s = null;
+            Assert.Throws<ArgumentNullException>(() => s.ContainsIgnoreCase('a'));
+        }
+
         [Theory]
         [InlineData("a", false)]
         [InlineData("gene", true)]
@@ -23,6 +31,13 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.UnitTests.Extensions
         public static void ContainsIgnoreCase_String_ReturnsExpectedResult(string value, bool expectedResult)
         {
             "Diogenes".ContainsIgnoreCase(value).Should().Be(expectedResult);
+        }
+
+        [Fact]
+        public static void ContainsIgnoreCase_String_NullString_ThrowsExceptions()
+        {
+            string s = null;
+            Assert.Throws<ArgumentNullException>(() => s.ContainsIgnoreCase("a"));
         }
 
         [Theory]
@@ -78,6 +93,13 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.UnitTests.Extensions
         public static void FormatForComparison_ValidInputs_ResultAsExpected(string input, string expected)
         {
             input.FormatForComparison().Should().Be(expected);
+        }
+
+        [Fact]
+        public static void FormatForComparison_String_NullString_ThrowsExceptions()
+        {
+            string s = null;
+            Assert.Throws<ArgumentNullException>(() => s.FormatForComparison());
         }
 
         [Theory]

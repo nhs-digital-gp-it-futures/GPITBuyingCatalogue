@@ -10,7 +10,7 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.Calculations
 {
     public static class CataloguePriceCalculations
     {
-        private static readonly Dictionary<CatalogueItemId, int> DefaultQuantityOffsets = new();
+        private static readonly Dictionary<CatalogueItemId, int> DefaultQuantityOffsets = [];
 
         public static decimal TotalOneOffCost(this Order order, Order previous, bool roundResult = false)
         {
@@ -47,9 +47,7 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.Calculations
         {
             if (orderWrapper == null) return decimal.Zero;
 
-            var orderedRevisions = orderWrapper.PreviousOrders
-                .OrderBy(o => o.Created)
-                .ToList();
+            IReadOnlyList<Order> orderedRevisions = [.. orderWrapper.PreviousOrders.OrderBy(o => o.Created)];
 
             return TotalCost(orderedRevisions, roundResult);
         }
@@ -58,9 +56,7 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.Calculations
         {
             if (orderWrapper == null) return decimal.Zero;
 
-            var orderedRevisions = orderWrapper.PreviousOrders.Append(orderWrapper.Order)
-                .OrderBy(o => o.Created)
-                .ToList();
+            IReadOnlyList<Order> orderedRevisions = [.. orderWrapper.PreviousOrders.Append(orderWrapper.Order).OrderBy(o => o.Created)];
 
             return TotalCost(orderedRevisions, roundResult);
         }
@@ -72,7 +68,7 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.Calculations
         {
             if (orderWrapper == null)
             {
-                return new Dictionary<int, decimal>();
+                return [];
             }
 
             var allRevisions = orderWrapper.PreviousOrders.Append(orderWrapper.Order)
@@ -83,7 +79,7 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.Calculations
 
             if (selectedOrderItem == null)
             {
-                return new Dictionary<int, decimal>();
+                return [];
             }
 
             var selectedOrderIndex = allRevisions.IndexOf(selectedOrder);
