@@ -17,6 +17,8 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.UnitTests.Extensions
 {
     public sealed class ControllerExtensionsTests
     {
+        private static readonly string[] SearchedLocations = ["Views/Test/MissingView.cshtml"];
+
         [Fact]
         public async Task RenderViewAsync_NullController_ThrowsArgumentNullException()
         {
@@ -35,7 +37,7 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.UnitTests.Extensions
             var controller = CreateController(out var services);
             var viewEngine = Substitute.For<ICompositeViewEngine>();
             viewEngine.FindView(controller.ControllerContext, viewName, true)
-                .Returns(ViewEngineResult.NotFound(viewName, new[] { "Views/Test/MissingView.cshtml" }));
+                .Returns(ViewEngineResult.NotFound(viewName, SearchedLocations));
             RegisterViewEngine(controller, services, viewEngine);
 
             var result = await controller.RenderViewAsync(viewName, new object());
