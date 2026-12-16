@@ -249,4 +249,19 @@ public class AccessibilityTests : BaseTest
         await AdminPages.GoToEditIntegrationTypeAsync("IM1", "Bulk");
         await AssertNoRedundantLinksAsync();
     }
+
+    [Fact]
+    [Trait("Category", Categories.Accessibility)]
+    public async Task SupplierDefinedEpics_AccessibilityChecks()
+    {
+        await AdminPages.LoginAsAdminAsync();
+
+        await AdminPages.GoToSupplierDefinedEpicsAsync();
+        await AssertHeadingLevelsNotSkippedAsync();
+
+        await AdminPages.GoToEditSupplierDefinedEpicAsync("Alert practice if expected response times are exceeded");
+        await AssertHeadingLevelsNotSkippedAsync();
+        await AssertNoLayoutTablesAsync();
+        await AssertNoRedundantLinksAsync();
+    }
 }

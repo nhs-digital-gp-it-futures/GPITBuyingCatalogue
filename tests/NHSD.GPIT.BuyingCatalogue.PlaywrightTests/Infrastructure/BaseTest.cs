@@ -141,6 +141,19 @@ public abstract class BaseTest : IAsyncLifetime
             $"Duplicated: {string.Join(", ", duplicated)}");
     }
 
+    // Asserts layout table
+    protected async Task AssertNoLayoutTablesAsync()
+    {
+        var tables = await Page.Locator("table").AllAsync();
+
+        foreach (var table in tables)
+        {
+            var headerCount = await table.Locator("th").CountAsync();
+            Assert.True(headerCount > 0,
+                "WAVE: layout table");
+        }
+    }
+
     // Asserts a heading with the given text is at the expected level (e.g. 2 for h2).
     protected async Task AssertHeadingLevelAsync(string headingText, int expectedLevel)
     {
