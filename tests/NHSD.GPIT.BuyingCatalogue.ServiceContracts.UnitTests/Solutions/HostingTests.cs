@@ -1,5 +1,7 @@
-﻿using FluentAssertions;
+﻿using System;
+using FluentAssertions;
 using NHSD.GPIT.BuyingCatalogue.EntityFramework.Catalogue.Models;
+using NHSD.GPIT.BuyingCatalogue.EntityFramework.Users.Models;
 using NHSD.GPIT.BuyingCatalogue.Framework.Extensions;
 using NHSD.GPIT.BuyingCatalogue.ServiceContracts.Enums;
 using NHSD.GPIT.BuyingCatalogue.ServiceContracts.Solutions;
@@ -60,6 +62,27 @@ namespace NHSD.GPIT.BuyingCatalogue.ServiceContracts.UnitTests.Solutions
             hosting.PublicCloud = null;
 
             hosting.HostingTypeStatus(HostingType.PublicCloud).Should().Be(TaskProgress.NotStarted);
+        }
+
+        [Fact]
+        public static void AvailableHosting_NullHosting_ThrowsExceptions()
+        {
+            Hosting hosting = null;
+            Assert.Throws<ArgumentNullException>(() => hosting.AvailableHosting());
+        }
+
+        [Fact]
+        public static void HostingTypeStatus_NullHosting_ThrowsExceptions()
+        {
+            Hosting hosting = null;
+            Assert.Throws<ArgumentNullException>(() => hosting.HostingTypeStatus(HostingType.Hybrid));
+        }
+
+        [Fact]
+        public static void HasHostingType_NullHosting_ThrowsExceptions()
+        {
+            Hosting hosting = null;
+            Assert.Throws<ArgumentNullException>(() => hosting.HasHostingType(HostingType.Hybrid));
         }
     }
 }
