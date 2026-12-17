@@ -153,6 +153,8 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.Areas.Solutions.Controllers
                 Path = Url.Action(nameof(Index), typeof(SolutionsController).ControllerName()) ?? string.Empty,
             };
 
+            var results = await solutionsFilterService.GetSolutionsBySearchTerm(search, solutionType: solutionType);
+
             return Json(
                 results.Select(
                     r =>
