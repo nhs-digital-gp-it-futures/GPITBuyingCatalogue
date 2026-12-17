@@ -26,6 +26,7 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.ActionFilters
         {
             if (context.HttpContext.Request.Path.StartsWithSegments("/identity/account")
                 || context.HttpContext.Request.Path.StartsWithSegments("/home/error")
+                || context.HttpContext.Request.Path.StartsWithSegments("/.well-known/jwks.json")
                 || !await PasswordHasExpired(context))
             {
                 await next();

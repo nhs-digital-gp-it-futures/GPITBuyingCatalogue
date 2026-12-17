@@ -13,3 +13,11 @@ output "keyvault_id" {
   description = "KeyVault instance ID"
   value = azurerm_key_vault.keyvault.id
 }
+
+output "keyvault_name" {
+  value = azurerm_key_vault.keyvault.name
+}
+
+output "jwt_signing_key_name" {
+  value = azurerm_key_vault_key.jwt_signing_key.name
+}

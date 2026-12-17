@@ -11,8 +11,10 @@ resource "azurerm_linux_web_app_slot" "slot" {
     WEBSITES_ENABLE_APP_SERVICE_STORAGE = false
     ASPNETCORE_ENVIRONMENT              = var.aspnet_environment
     ASPNETCORE_HTTP_PORTS               = "80"
-    AzureBlobSettings__accountName      = var.storage_account_name
-    AzureBlobSettings__clientId         = var.webapp_identity.client_id
+    AzureSettings__accountName          = var.storage_account_name
+    AzureSettings__clientId             = var.webapp_identity.client_id
+    AzureSettings__vaultName            = var.keyvault_name
+    AzureSettings__keyName              = var.jwt_signing_key_name
 
     APPINSIGHTS_INSTRUMENTATIONKEY = var.instrumentation_key
 

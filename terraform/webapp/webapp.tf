@@ -27,6 +27,8 @@ module "webapp" {
   backend_subnet_id               = azurerm_subnet.backend.id
   webapp_identity                 = azurerm_user_assigned_identity.web_app_identity
   calloff_terms_url               = var.calloff_terms_url
+  keyvault_name                   = module.keyvault[0].keyvault_name
+  jwt_signing_key_name            = module.keyvault[0].jwt_signing_key_name
 
   # SQL Vars
   sqlserver_name     = join("", module.sql_server_pri[*].sql_server_name)
