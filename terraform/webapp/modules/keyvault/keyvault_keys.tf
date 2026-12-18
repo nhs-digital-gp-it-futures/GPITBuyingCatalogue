@@ -16,6 +16,7 @@ resource "azurerm_key_vault_key" "jwt_signing_key" {
     }
 
     expire_after = "P37D"
+    notify_before_expiry = "P7D"
   }
 
   depends_on = [azurerm_role_assignment.keyvault_pipeline_access]
