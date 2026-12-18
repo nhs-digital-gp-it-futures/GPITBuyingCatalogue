@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Azure;
 using Azure.Security.KeyVault.Keys;
 using FluentAssertions;
+using Microsoft.Extensions.Logging;
 using NHSD.GPIT.BuyingCatalogue.Services.Jwks;
 using NSubstitute;
 using Xunit;
@@ -17,7 +18,8 @@ public static class AzureKeyServiceTests
     [Fact]
     public static void Constructor_NullClient_Throws()
     {
-        var act = () => new AzureKeyService(null);
+        var logger = Substitute.For<ILogger<AzureKeyService>>();
+        var act = () => new AzureKeyService(null, logger);
 
         act.Should().Throw<ArgumentException>();
     }
@@ -38,6 +40,7 @@ public static class AzureKeyServiceTests
         bool expected)
     {
         var client = Substitute.For<KeyClient>();
+        var logger = Substitute.For<ILogger<AzureKeyService>>();
         var properties = CreateProperties("version-1");
         properties.Enabled = enabled;
         properties.ExpiresOn = daysUntilExpiry.HasValue
@@ -49,7 +52,7 @@ public static class AzureKeyServiceTests
             [Page<KeyProperties>.FromValues([properties], null, Substitute.For<Response>())]));
         client.GetKeyAsync(KeyName, properties.Version).Returns(Response.FromValue(key, Substitute.For<Response>()));
 
-        var service = new AzureKeyService(client);
+        var service = new AzureKeyService(client, logger);
 
         var result = await service.GetKeys(KeyName);
 
@@ -70,6 +73,7 @@ public static class AzureKeyServiceTests
     public static async Task GetKeys_MultiplePages_ReturnsAllActiveVersions()
     {
         var client = Substitute.For<KeyClient>();
+        var logger = Substitute.For<ILogger<AzureKeyService>>();
         var first = CreateProperties("version-1");
         var second = CreateProperties("disabled-version");
         second.Enabled = false;
@@ -82,7 +86,7 @@ public static class AzureKeyServiceTests
         ]));
         client.GetKeyAsync(KeyName, first.Version).Returns(Response.FromValue(firstKey, Substitute.For<Response>()));
         client.GetKeyAsync(KeyName, second.Version).Returns(Response.FromValue(secondKey, Substitute.For<Response>()));
-        var service = new AzureKeyService(client);
+        var service = new AzureKeyService(client, logger);
 
         var result = await service.GetKeys(KeyName);
 
@@ -95,9 +99,10 @@ public static class AzureKeyServiceTests
     public static async Task GetKeys_NoVersions_ReturnsEmptyList()
     {
         var client = Substitute.For<KeyClient>();
+        var logger = Substitute.For<ILogger<AzureKeyService>>();
         client.GetPropertiesOfKeyVersionsAsync(KeyName).Returns(AsyncPageable<KeyProperties>.FromPages(
             [Page<KeyProperties>.FromValues([], null, Substitute.For<Response>())]));
-        var service = new AzureKeyService(client);
+        var service = new AzureKeyService(client, logger);
 
         var result = await service.GetKeys(KeyName);
 

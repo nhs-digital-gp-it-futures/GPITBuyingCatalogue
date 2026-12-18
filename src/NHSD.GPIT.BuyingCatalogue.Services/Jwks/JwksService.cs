@@ -30,6 +30,8 @@ public class JwksService(
 
                 var keys = await azureKeyService.GetKeys(settings.KeyName);
 
+                ArgumentNullException.ThrowIfNull(keys);
+
                 return new JwksResponse
                 {
                     Keys = keys.Select(key => new Jwk

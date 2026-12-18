@@ -66,6 +66,15 @@ public sealed class JwksServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task GetJwks_NullKeys_ThrowsArgumentNullException()
+    {
+        azureKeyService.GetKeys(settings.KeyName).Returns((IList<KeyVaultKey>)null);
+        var act = () => service.GetJwks();
+
+        await act.Should().ThrowAsync<ArgumentNullException>();
+    }
+
+    [Fact]
     public async Task GetJwks_BeforeOneHour_ReusesCachedResponseAcrossServiceInstances()
     {
         var first = await service.GetJwks();
