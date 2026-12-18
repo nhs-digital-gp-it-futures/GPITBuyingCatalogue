@@ -377,6 +377,20 @@ public class AdminPages
         await Expect(_page.GetByRole(AriaRole.Heading, new() { Name = "Buying Catalogue admin" })).ToBeVisibleAsync();
     }
 
+    public async Task GoToSupplierDefinedEpicsAsync()
+    {
+        _output.WriteLine("Go to supplier defined Epics");
+        await Dashboard.GoToManageSupplierDefinedEpicsAsync();
+        await SupplierDefinedEpics.AssertOnPageAsync();
+    }
+
+    public async Task GoToEditSupplierDefinedEpicAsync(string name)
+    {
+        _output.WriteLine($"Go to edit supplier defined Epic: {name}");
+        await SupplierDefinedEpics.GoToEditAsync(name);
+        await Expect(_page.GetByRole(AriaRole.Heading, new() { Name = "Supplier defined Epic information" })).ToBeVisibleAsync();
+    }
+
     // --- Accessibility navigation: shared helpers
     private async Task GoToSolutionEditAsync(string solutionName)
     {
