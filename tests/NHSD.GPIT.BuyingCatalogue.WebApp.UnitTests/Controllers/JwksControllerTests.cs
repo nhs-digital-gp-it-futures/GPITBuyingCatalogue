@@ -35,7 +35,7 @@ public static class JwksControllerTests
     public static async Task GetJwks_ReturnsOkWithServiceResponse(
         JwksResponse response,
         [Frozen] IJwksService jwksService,
-        JwksController controller)
+        [NoAutoProperties] JwksController controller)
     {
         jwksService.GetJwks().Returns(response);
 
@@ -49,7 +49,7 @@ public static class JwksControllerTests
     [MockAutoData]
     public static async Task GetJwks_NoKeys_ReturnsOkWithEmptyKeySet(
         [Frozen] IJwksService jwksService,
-        JwksController controller)
+        [NoAutoProperties] JwksController controller)
     {
         var response = new JwksResponse { Keys = [] };
         jwksService.GetJwks().Returns(response);
