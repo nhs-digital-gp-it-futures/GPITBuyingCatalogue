@@ -51,3 +51,7 @@ variable "enable_keyvault_rg_delete_lock" {
   type        = bool
   default     = false
 }
+
+variable "web_app_identity" {
+  type = string
+}

@@ -127,3 +127,11 @@ variable "webapp_identity" {
     principal_id = string
   })
 }
+
+variable "keyvault_name" {
+  type = string
+}
+
+variable "jwt_signing_key_name" {
+  type = string
+}

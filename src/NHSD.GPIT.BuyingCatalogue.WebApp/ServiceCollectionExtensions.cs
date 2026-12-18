@@ -28,12 +28,14 @@ using NHSD.GPIT.BuyingCatalogue.Framework.Identity;
 using NHSD.GPIT.BuyingCatalogue.Framework.Settings;
 using NHSD.GPIT.BuyingCatalogue.ServiceContracts.Email;
 using NHSD.GPIT.BuyingCatalogue.ServiceContracts.Identity;
+using NHSD.GPIT.BuyingCatalogue.ServiceContracts.Jwks;
 using NHSD.GPIT.BuyingCatalogue.ServiceContracts.Organisations;
 using NHSD.GPIT.BuyingCatalogue.ServiceContracts.Security;
 using NHSD.GPIT.BuyingCatalogue.ServiceContracts.Security.Models;
 using NHSD.GPIT.BuyingCatalogue.ServiceContracts.Storage;
 using NHSD.GPIT.BuyingCatalogue.Services.Email;
 using NHSD.GPIT.BuyingCatalogue.Services.Identity;
+using NHSD.GPIT.BuyingCatalogue.Services.Jwks;
 using NHSD.GPIT.BuyingCatalogue.Services.Organisations;
 using NHSD.GPIT.BuyingCatalogue.Services.Security;
 using NHSD.GPIT.BuyingCatalogue.WebApp.Areas.Admin.Validators;
@@ -407,11 +409,16 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp
                 });
             }
 
-            public void ConfigureStorage(AzureBlobSettings settings)
+            public void ConfigureAzureClients(AzureSettings settings)
             {
+                if (CurrentEnvironment.IsDevelopment)
+                {
+                    services.AddTransient<IAzureKeyService, FakeAzureKeyService>();
+                }
+
                 services.AddAzureClients(builder =>
                 {
-                    if (!string.IsNullOrEmpty(settings.AccountName) && !string.IsNullOrEmpty(settings.ClientId))
+                    if (!string.IsNullOrEmpty(settings.ClientId))
                     {
                         TokenCredential credential = new ManagedIdentityCredential(
                             ManagedIdentityId.FromUserAssignedClientId(
@@ -419,13 +426,11 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp
 
                         builder.UseCredential(credential);
 
-                        builder.AddQueueServiceClient(
-                                new Uri($"https://{settings.AccountName}.queue.core.windows.net"))
-                            .WithCredential(credential);
-
-                        builder.AddBlobServiceClient(
-                                new Uri($"https://{settings.AccountName}.blob.core.windows.net"))
-                            .WithCredential(credential);
+                        ConfigureAzureStorageClient(builder, settings, credential);
+                        if (!CurrentEnvironment.IsDevelopment)
+                        {
+                            ConfigureAzureKeyClient(builder, settings, credential);
+                        }
                     }
                     else
                     {
@@ -470,6 +475,36 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp
                     });
 
                 return services;
+            }
+
+            private static void ConfigureAzureStorageClient(
+                AzureClientFactoryBuilder builder,
+                AzureSettings settings,
+                TokenCredential credential)
+            {
+                if (!string.IsNullOrEmpty(settings.AccountName))
+                {
+                    builder.AddQueueServiceClient(
+                            new Uri($"https://{settings.AccountName}.queue.core.windows.net"))
+                        .WithCredential(credential);
+
+                    builder.AddBlobServiceClient(
+                            new Uri($"https://{settings.AccountName}.blob.core.windows.net"))
+                        .WithCredential(credential);
+                }
+            }
+
+            private static void ConfigureAzureKeyClient(
+                AzureClientFactoryBuilder builder,
+                AzureSettings settings,
+                TokenCredential credential)
+            {
+                if (!string.IsNullOrEmpty(settings.VaultName))
+                {
+                    builder.AddKeyClient(
+                            new Uri($"https://{settings.VaultName}.vault.azure.net"))
+                        .WithCredential(credential);
+                }
             }
         }
     }

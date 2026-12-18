@@ -112,9 +112,11 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp
 
             services.ConfigureAuthorization();
 
-            var settings = Configuration.GetSection("AzureBlobSettings").Get<AzureBlobSettings>();
+            var azureSettings = Configuration.GetSection("AzureSettings");
+            var settings = azureSettings.Get<AzureSettings>();
+            services.Configure<AzureSettings>(azureSettings);
 
-            services.ConfigureStorage(settings);
+            services.ConfigureAzureClients(settings);
 
             services.AddSingleton<IRoutingService, RoutingService>();
             services.AddSingleton<IOrderTaskProgressProviderService, OrderTaskProgressProviderService>();
