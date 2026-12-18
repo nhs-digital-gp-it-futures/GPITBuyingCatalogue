@@ -8,7 +8,7 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.Controllers;
 [ApiController]
 [AllowAnonymous]
 [Route(".well-known/jwks.json")]
-public sealed class JwksController(IJwksService jwksService) : Controller
+public sealed class JwksController(IJwksService jwksService) : ControllerBase
 {
     [HttpGet]
     [Produces("application/json")]
