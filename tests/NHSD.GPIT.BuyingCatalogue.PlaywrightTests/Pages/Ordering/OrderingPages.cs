@@ -226,7 +226,8 @@ public class OrderingPages
         if (perRecipientDeliveryDates)
             await PlannedDeliveryDates.EnterDeliveryDatePerRecipientAsync(
                 _data.DeliveryDay, _data.DeliveryMonth, _data.DeliveryYear,
-                _data.Practices, _data.PerRecipientDeliveryDay);
+                _data.Practices,
+                _data.PerRecipientDeliveryDay, _data.PerRecipientDeliveryMonth, _data.PerRecipientDeliveryYear);
         else
             await PlannedDeliveryDates.EnterDeliveryDateAsync(
                 _data.DeliveryDay, _data.DeliveryMonth, _data.DeliveryYear);

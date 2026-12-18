@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using FluentAssertions;
 using NHSD.GPIT.BuyingCatalogue.Framework.Extensions;
 using NHSD.GPIT.BuyingCatalogue.UnitTest.Framework.Attributes;
@@ -17,6 +18,20 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.UnitTests.Extensions
             target.AddRange(expected);
 
             target.Should().BeEquivalentTo(expected);
+        }
+
+        [Fact]
+        public static void AddRange_NullCollection_ThrowsExceptions()
+        {
+            HashSet<string> target = null;
+            Assert.Throws<ArgumentNullException>(() => target.AddRange([]));
+        }
+
+        [Fact]
+        public static void RemoveRange_NullCollection_ThrowsExceptions()
+        {
+            HashSet<string> target = null;
+            Assert.Throws<ArgumentNullException>(() => target.RemoveRange([]));
         }
     }
 }

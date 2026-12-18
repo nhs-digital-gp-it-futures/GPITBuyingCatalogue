@@ -8,6 +8,7 @@ using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Pages.Admin.Suppliers;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Pages.Admin.Users;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Pages.Login;
 using NHSD.GPIT.BuyingCatalogue.PlaywrightTests.TestData;
+using static Microsoft.Playwright.Assertions;
 using Xunit.Abstractions;
 
 namespace NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Pages.Admin;
@@ -331,6 +332,63 @@ public class AdminPages
         await GoToSolutionEditAsync(solutionName);
         await OpenSectionAsync("Associated Services");
         await _page.GetByRole(AriaRole.Heading, new() { Name = "Associated services" }).WaitForAsync();
+    }
+
+    public async Task GoToAddIntegrationTypeAsync(string integrationType)
+    {
+        _output.WriteLine($"Go to add integration type: {integrationType}");
+        await GoToManageInteroperabilityAsync();
+        await ManageInteroperability.OpenIntegrationTypeAsync(integrationType);
+        await IntegrationType.AssertOnPageAsync(integrationType);
+        await IntegrationType.GoToAddNewAsync();
+        await AddIntegrationType.AssertOnPageAsync();
+    }
+
+    public async Task GoToEditIntegrationTypeAsync(string integrationType, string name)
+    {
+        _output.WriteLine($"Go to edit integration type: {integrationType} / {name}");
+        await GoToManageInteroperabilityAsync();
+        await ManageInteroperability.OpenIntegrationTypeAsync(integrationType);
+        await IntegrationType.AssertOnPageAsync(integrationType);
+        await IntegrationType.GoToEditAsync(name);
+        await Expect(_page.GetByRole(AriaRole.Heading, new() { Name = "Edit integration type" })).ToBeVisibleAsync();
+    }
+
+    public async Task GoToEditContractingVehicleAsync(string name)
+    {
+        _output.WriteLine($"Go to edit contracting vehicle: {name}");
+        await Dashboard.GoToManageContractingVehiclesAsync();
+        await ManageContractingVehicles.AssertOnPageAsync();
+        await ManageContractingVehicles.GoToEditAsync(name);
+        await Expect(_page.GetByRole(AriaRole.Heading, new() { Name = "Edit Contracting vehicle" })).ToBeVisibleAsync();
+    }
+
+    public async Task GoToExpireContractingVehicleAsync()
+    {
+        _output.WriteLine("Go to expire contracting vehicle");
+        await _page.GetByRole(AriaRole.Link, new() { Name = "Expire this contracting vehicle" }).ClickAsync();
+        await Expect(_page.GetByRole(AriaRole.Heading, new() { Name = "Are you sure you want to mark this framework as expired?" })).ToBeVisibleAsync();
+    }
+
+    public async Task GoToAdminDashboardAsync()
+    {
+        _output.WriteLine("Go to admin dashboard");
+        await _page.GetByRole(AriaRole.Link, new() { Name = "Home", Exact = true }).ClickAsync();
+        await Expect(_page.GetByRole(AriaRole.Heading, new() { Name = "Buying Catalogue admin" })).ToBeVisibleAsync();
+    }
+
+    public async Task GoToSupplierDefinedEpicsAsync()
+    {
+        _output.WriteLine("Go to supplier defined Epics");
+        await Dashboard.GoToManageSupplierDefinedEpicsAsync();
+        await SupplierDefinedEpics.AssertOnPageAsync();
+    }
+
+    public async Task GoToEditSupplierDefinedEpicAsync(string name)
+    {
+        _output.WriteLine($"Go to edit supplier defined Epic: {name}");
+        await SupplierDefinedEpics.GoToEditAsync(name);
+        await Expect(_page.GetByRole(AriaRole.Heading, new() { Name = "Supplier defined Epic information" })).ToBeVisibleAsync();
     }
 
     // --- Accessibility navigation: shared helpers

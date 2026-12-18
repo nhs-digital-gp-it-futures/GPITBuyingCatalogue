@@ -17,8 +17,7 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.Extensions
             TModel model,
             bool partial = false)
         {
-            if (controller is null)
-                throw new ArgumentNullException(nameof(controller));
+            ArgumentNullException.ThrowIfNull(controller);
 
             if (string.IsNullOrEmpty(viewName))
             {
@@ -29,10 +28,8 @@ namespace NHSD.GPIT.BuyingCatalogue.Framework.Extensions
 
             await using var writer = new StringWriter();
 
-            var viewEngine = controller.HttpContext.RequestServices.GetService<ICompositeViewEngine>();
-            if (viewEngine is null)
-                throw new InvalidOperationException($"{nameof(ICompositeViewEngine)} service is not available");
-
+            var viewEngine = controller.HttpContext.RequestServices.GetService<ICompositeViewEngine>()
+                ?? throw new InvalidOperationException($"{nameof(ICompositeViewEngine)} service is not available");
             var viewResult = viewEngine.FindView(controller.ControllerContext, viewName, !partial);
 
             if (!viewResult.Success)

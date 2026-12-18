@@ -47,7 +47,8 @@ public class PlannedDeliveryDatesPage : BasePage
     // Planned delivery date alternate route
     public async Task EnterDeliveryDatePerRecipientAsync(
         string day, string month, string year,
-        string[] practices, string perRecipientDay)
+        string[] practices,
+        string perRecipientDay, string perRecipientMonth, string perRecipientYear)
     {
         await AssertHeadingAsync("Planned delivery date");
         await Page.GetByRole(AriaRole.Textbox, new() { Name = "Day" }).FillAsync(day);
@@ -68,7 +69,9 @@ public class PlannedDeliveryDatesPage : BasePage
             await Page.GetByRole(AriaRole.Link, new() { Name = "Change" }).Nth(i).ClickAsync();
             await AssertHeadingAsync($"Change delivery dates for {practices[i]}");
 
-            await Page.GetByLabel("Day").First.FillAsync(perRecipientDay);
+            await Page.GetByLabel("Day", new() { Exact = true }).First.FillAsync(perRecipientDay);
+            await Page.GetByLabel("Month", new() { Exact = true }).First.FillAsync(perRecipientMonth);
+            await Page.GetByLabel("Year", new() { Exact = true }).First.FillAsync(perRecipientYear);
 
             await ClickSaveAndContinueAsync();
             await AssertHeadingAsync("Change delivery dates");
