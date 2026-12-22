@@ -6,6 +6,6 @@
 
         public string Text { get; set; }
 
-        public bool RemoveBottomMargin { get; set; }
+        public bool AddTopMargin { get; set; }
     }
 }
