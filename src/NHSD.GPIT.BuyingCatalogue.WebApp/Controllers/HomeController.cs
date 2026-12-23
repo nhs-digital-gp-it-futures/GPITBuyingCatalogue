@@ -96,5 +96,21 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.Controllers
             ViewData["HideLogin"] = true;
             return View();
         }
+
+        [ExcludeFromCodeCoverage]
+        [HttpGet("CommunityPharmacy/Guidance")]
+        public IActionResult CommunityPharmacyGuidance()
+        {
+            ViewData["HideLogin"] = true;
+            return View();
+        }
+
+        [ExcludeFromCodeCoverage]
+        [HttpGet("CommunityPharmacy/Assured")]
+        public IActionResult CommunityPharmacyAssured()
+        {
+            ViewData["HideLogin"] = true;
+            return View();
+        }
     }
 }

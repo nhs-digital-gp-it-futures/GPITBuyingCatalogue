@@ -60,8 +60,31 @@
             <div class="nhsuk-grid-column-full">
                 <h2>Guidance for buyers</h2>
                 <ul class="nhsuk-grid-row nhsuk-card-group nhsuk-u-margin-top-5">
-                    <partial name="_TransparentActionCard" model="@(new ActionCardModel("How we assure solutions", "Solutions must meet the capabilities and standards set out by the NHS to ensure they are safe and secure for healthcare organisations", Url.Action(nameof(HomeController.CommunityPharmacy), typeof(HomeController).ControllerName())) { ShowChevronIcon = true, WidthClass = "nhsuk-grid-column-one-half" })" />
-                    <partial name="_TransparentActionCard" model="@(new ActionCardModel("What to discuss with a supplier", "Guidance for community pharmacists when speaking to suppliers", Url.Action(nameof(HomeController.CommunityPharmacy), typeof(HomeController).ControllerName())) { ShowChevronIcon = true, WidthClass = "nhsuk-grid-column-one-half", OpenInNewTab = true })" />
+                    <partial 
+                        name="_TransparentActionCard" 
+                        model="@(
+                            new ActionCardModel(
+                                "How we assure solutions",
+                                "Solutions must meet the capabilities and standards set out by the NHS to ensure they are safe and secure for healthcare organisations", 
+                                Url.Action(nameof(HomeController.CommunityPharmacyAssured), 
+                                typeof(HomeController).ControllerName())) 
+                            { 
+                                ShowChevronIcon = true,
+                                WidthClass = "nhsuk-grid-column-one-half" 
+                            })" />
+
+                    <partial 
+                        name="_TransparentActionCard" 
+                        model="@(
+                            new ActionCardModel(
+                                "What to discuss with a supplier",
+                                "Guidance for community pharmacists when speaking to suppliers",
+                                Url.Action(nameof(HomeController.CommunityPharmacyGuidance),
+                                typeof(HomeController).ControllerName())) 
+                            { 
+                                ShowChevronIcon = true,
+                                WidthClass = "nhsuk-grid-column-one-half"
+                            })" />
                 </ul>
             </div>
         </div>
@@ -74,8 +97,32 @@
             <div class="nhsuk-grid-column-full">
                 <h2>Information for suppliers</h2>
                 <ul class="nhsuk-grid-row nhsuk-card-group nhsuk-u-margin-top-5">
-                    <partial name="_TransparentActionCard" model="@(new ActionCardModel("Become an assured supplier", "Find out how to work with us and become an assured supplier", Url.Action(nameof(HomeController.CommunityPharmacy), typeof(HomeController).ControllerName())) { ShowChevronIcon = false, WidthClass = "nhsuk-grid-column-one-half", OpenInNewTab = true })" />
-                    <partial name="_TransparentActionCard" model="@(new ActionCardModel("Roadmap (opens in a new window)", "Information for suppliers about future changes to standards and capalities", "https://nhse-dsic.atlassian.net/wiki/spaces/DCSDR/overview") { ShowChevronIcon = false, WidthClass = "nhsuk-grid-column-one-half", OpenInNewTab = true })" />
+                    <partial 
+                        name="_TransparentActionCard" 
+                        model="@(
+                            new ActionCardModel(
+                                "Become an assured supplier", 
+                                "Find out how to work with us and become an assured supplier", 
+                                Url.Action(nameof(HomeController.CommunityPharmacy), 
+                                typeof(HomeController).ControllerName())) 
+                            { 
+                                ShowChevronIcon = false, 
+                                WidthClass = "nhsuk-grid-column-one-half", 
+                                OpenInNewTab = true }
+                            )" />
+                    
+                    <partial 
+                        name="_TransparentActionCard" 
+                        model="@(
+                            new ActionCardModel(
+                                "Roadmap (opens in a new window)", 
+                                "Information for suppliers about future changes to standards and capalities",
+                                "https://nhse-dsic.atlassian.net/wiki/spaces/DCSDR/overview") 
+                            { 
+                                ShowChevronIcon = false, 
+                                WidthClass = "nhsuk-grid-column-one-half", 
+                                OpenInNewTab = true 
+                            })" />
                 </ul>
             </div>
         </div>
