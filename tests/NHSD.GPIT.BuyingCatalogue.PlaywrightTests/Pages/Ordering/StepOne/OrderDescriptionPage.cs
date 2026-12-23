@@ -6,7 +6,7 @@ namespace NHSD.GPIT.BuyingCatalogue.PlaywrightTests.Pages.Ordering.StepOne;
 public class OrderDescriptionPage : BasePage
 {
     private ILocator NavigationLink => Page.GetByRole(AriaRole.Link, new() { Name = "Order description" });
-    private ILocator DescriptionInput => Page.GetByRole(AriaRole.Textbox, new() { Name = "Order description" });
+    private ILocator DescriptionInput => Page.Locator("#Description");
 
     public OrderDescriptionPage(IPage page) : base(page) { }
 
