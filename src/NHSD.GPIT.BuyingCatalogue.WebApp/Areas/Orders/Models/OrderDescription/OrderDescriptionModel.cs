@@ -6,7 +6,7 @@ namespace NHSD.GPIT.BuyingCatalogue.WebApp.Areas.Orders.Models.OrderDescription
     public sealed class OrderDescriptionModel : OrderingBaseModel
     {
         public const string AmendmentAdviceText = "You can update the description of this order to help distinguish it from the previous version if required.";
-        public const string AdviceText = "Provide a brief description of your order to help identify it from any others you’ve worked on.";
+        public const string AdviceText = "Give your order a description so you can identify it.";
 
         public OrderDescriptionModel()
         {
