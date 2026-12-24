@@ -105,7 +105,8 @@
 
             <p class="nhsuk-body">You should be aware that suppliers with assured solutions listed on the Buying Catalogue may provide other services that aren’t NHS assured.</p>
 
-            <p class="nhsuk-body">Find out more about <a class="nhsuk-link nhsuk-link--no-visited-state" href="@Url.Action(nameof(HomeController.CommunityPharmacyGuidance), typeof(HomeController).ControllerName())">things to consider when buying a community pharmacy IT solution</a>.</p>
+            <p class="nhsuk-body">Find out more about <a class="nhsuk-link nhsuk-link--no-visited-state" asp-action="@nameof(HomeController.CommunityPharmacyGuidance)" asp-controller="@typeof(HomeController).ControllerName()">things to consider when buying a community pharmacy IT solution</a>.
+            </p>
 
             <h2 class="nhsuk-heading-l">Further reading</h2>
 

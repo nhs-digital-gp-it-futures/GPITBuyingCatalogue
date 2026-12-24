@@ -34,7 +34,7 @@
 
             <p class="nhsuk-body">
                 The Buying Catalogue lists community pharmacy solutions that have been assured by the NHS in accordance with 
-                <a class="nhsuk-link nhsuk-link--no-visited-state" target="_blank" href="@Url.Action(nameof(HomeController.CommunityPharmacyAssured), typeof(HomeController).ControllerName())">NHS England’s assurance model</a>. 
+                <a class="nhsuk-link nhsuk-link--no-visited-state" asp-action="@nameof(HomeController.CommunityPharmacyAssurance)" asp-controller="@typeof(HomeController).ControllerName()">NHS England’s assurance model</a>.
                 However, you still need to consider aspects to the buying process that fall outside of the NHS assurance remit.
             </p>
 
@@ -105,8 +105,9 @@
 
             <ul class="nhsuk-list nhsuk-list--bullet">
                 <li>
-                    <a class="nhsuk-link nhsuk-link--no-visited-state" target="_blank" 
-                       href="@Url.Action(nameof(HomeController.CommunityPharmacyAssured), typeof(HomeController).ControllerName())">
+                    <a class="nhsuk-link nhsuk-link--no-visited-state" 
+                       asp-action="@nameof(HomeController.CommunityPharmacyAssurance)" 
+                       asp-controller="@typeof(HomeController).ControllerName()">
                         How the NHS assures community pharmacy IT solutions
                     </a>
                 </li>
