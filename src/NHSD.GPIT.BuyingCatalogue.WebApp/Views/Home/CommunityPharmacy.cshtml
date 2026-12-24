@@ -9,9 +9,9 @@
     ViewBag.PageName = "CP landing page";
     var steps = new[]
         {
-        new StepModel( "Discover solutions", "Explore solutions for NHS services", 1),
+        new StepModel( "Discover", "Explore community pharmacy solutions. You can do this without logging in", 1),
         new StepModel( "Evaluate", "Review solution details, including features and pricing", 2),
-        new StepModel( "Contact your preferred supplier", "Contact a supplier to discuss your needs", 3)
+        new StepModel( "Contact suppliers", "Get in touch with suppliers to discuss your needs", 3)
     };
 }
 
@@ -25,12 +25,12 @@
                             <span class="app-main-heading" style="display:inline-block; max-width: 22ch;">@ViewBag.Title</span>
                         </h1>
                         <p class="nhsuk-body-l nhsuk-u-margin-bottom-0" style="white-space: nowrap;">
-                            Discover solutions for NHS services
+                            Find digital solutions for community pharmacy
                         </p>
                         <a href="@Url.Action(nameof(SolutionsController.Index), typeof(SolutionsController).ControllerName(), new { Area = typeof(SolutionsController).AreaName(), solutionType = SolutionType.CommunityPharmacy })"
                            class="nhsuk-u-padding-2 nhsuk-u-margin-top-3 nhsuk-u-margin-bottom-0"
                            style="display:inline-block; border:2px solid #ffffff; border-radius:4px; color:#ffffff; text-decoration:none;">
-                            Discover pharmacy solutions
+                            Discover solutions
                         </a>
                     </div>
                 </div>
@@ -38,6 +38,7 @@
         </div>
     </div>
 </section>
+
 <section class="nhsuk-section app-steps-section app-steps-section--offset">
     <div class="nhsuk-width-container app-section__content" style="padding-left:0; padding-right:0;">
         <h2 class="nhsuk-heading-l">Steps to follow</h2>
@@ -54,75 +55,95 @@
         </ol>
     </div>
 </section>
+
 <section class="nhsuk-section">
     <div class="nhsuk-width-container app-section__content">
         <div class="nhsuk-grid-row">
             <div class="nhsuk-grid-column-full">
-                <h2>Guidance for buyers</h2>
+                <h2>Browse community pharmacy solutions</h2>
                 <ul class="nhsuk-grid-row nhsuk-card-group nhsuk-u-margin-top-5">
-                    <partial 
-                        name="_TransparentActionCard" 
-                        model="@(
-                            new ActionCardModel(
-                                "How we assure solutions",
-                                "Solutions must meet the capabilities and standards set out by the NHS to ensure they are safe and secure for healthcare organisations", 
-                                Url.Action(nameof(HomeController.CommunityPharmacyAssurance), 
-                                typeof(HomeController).ControllerName())) 
-                            { 
-                                ShowChevronIcon = true,
-                                WidthClass = "nhsuk-grid-column-one-half" 
-                            })" />
+                    <partial name="_ActionCard"
+                             model="@(
+                             new ActionCardModel(
+                                "Browse solutions",
+                                "Explore assured solutions to find ones that meet your requirements. You do not need to log in",
+                                @Url.Action(
+                                    nameof(SolutionsController.Index), 
+                                    typeof(SolutionsController).ControllerName(), 
+                                    new { Area = typeof(SolutionsController).AreaName(), solutionType = SolutionType.CommunityPharmacy }))
+                             {
+                                 ShowChevronIcon = true,
+                                 WidthClass = "nhsuk-grid-column-one-half",
+                             })" />
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
 
-                    <partial 
-                        name="_TransparentActionCard" 
-                        model="@(
-                            new ActionCardModel(
+<section class="nhsuk-section">
+    <div class="nhsuk-width-container app-section__content">
+        <div class="nhsuk-grid-row">
+            <div class="nhsuk-grid-column-full">
+                <h2>Information for buyers</h2>
+                <ul class="nhsuk-grid-row nhsuk-card-group nhsuk-u-margin-top-5">
+                    <partial name="_ActionCard"
+                             model="@(
+                             new ActionCardModel(
                                 "What to discuss with a supplier",
-                                "Guidance for community pharmacists when speaking to suppliers",
-                                Url.Action(nameof(HomeController.CommunityPharmacyGuidance),
-                                typeof(HomeController).ControllerName())) 
-                            { 
-                                ShowChevronIcon = true,
-                                WidthClass = "nhsuk-grid-column-one-half"
-                            })" />
+                                "Find guidance on things to consider when speaking to suppliers",
+                                Url.Action(nameof(HomeController.CommunityPharmacyGuidance), typeof(HomeController).ControllerName()))
+                             {
+                                 ShowChevronIcon = true,
+                                 WidthClass = "nhsuk-grid-column-one-half"
+                             })" />
+
+                    <partial name="_ActionCard"
+                             model="@(
+                             new ActionCardModel(
+                                "How we assure solutions",
+                                "Learn how the NHS assures solutions to check they meet clinical and technical standards",
+                                Url.Action(nameof(HomeController.CommunityPharmacyAssurance), typeof(HomeController).ControllerName()))
+                             {
+                                 ShowChevronIcon = true,
+                                 WidthClass = "nhsuk-grid-column-one-half"
+                             })" />                            
+                   
+                    <partial name="_ActionCard"
+                             model="@(
+                             new ActionCardModel(
+                                "NHS Record a vaccination service (opens in new window)",
+                                "Vaccination systems aren’t on the Buying Catalogue, but you can sign up for the NHS Record a vaccination service. It’s free and available to use straight away",
+                                "https://www.ravs.england.nhs.uk/")
+                             {
+                                 ShowChevronIcon = true,
+                                 WidthClass = "nhsuk-grid-column-one-half",
+                                 OpenInNewTab = true
+                             })" />
                 </ul>
             </div>
         </div>
 
     </div>
 </section>
+
 <section class="nhsuk-section">
     <div class="nhsuk-width-container app-section__content">
         <div class="nhsuk-grid-row">
             <div class="nhsuk-grid-column-full">
                 <h2>Information for suppliers</h2>
-                <ul class="nhsuk-grid-row nhsuk-card-group nhsuk-u-margin-top-5">
-                    <partial 
-                        name="_TransparentActionCard" 
-                        model="@(
-                            new ActionCardModel(
-                                "Become an assured supplier", 
-                                "Find out how to work with us and become an assured supplier", 
-                                Url.Action(nameof(HomeController.CommunityPharmacy), 
-                                typeof(HomeController).ControllerName())) 
-                            { 
-                                ShowChevronIcon = false, 
-                                WidthClass = "nhsuk-grid-column-one-half", 
-                                OpenInNewTab = true }
-                            )" />
-                    
-                    <partial 
-                        name="_TransparentActionCard" 
-                        model="@(
-                            new ActionCardModel(
-                                "Roadmap (opens in a new window)", 
-                                "Information for suppliers about future changes to standards and capalities",
-                                "https://nhse-dsic.atlassian.net/wiki/spaces/DCSDR/overview") 
-                            { 
-                                ShowChevronIcon = false, 
-                                WidthClass = "nhsuk-grid-column-one-half", 
-                                OpenInNewTab = true 
-                            })" />
+                <ul class="nhsuk-grid-row nhsuk-card-group nhsuk-u-margin-top-5">                    
+                    <partial name="_TransparentActionCard"
+                             model="@(
+                             new ActionCardModel(
+                                "Roadmap (opens in new window)",
+                                "Information for suppliers about future changes to standards and capabilities",
+                                "https://nhse-dsic.atlassian.net/wiki/spaces/DCSDR/overview")
+                             {
+                                 ShowChevronIcon = false,
+                                 WidthClass = "nhsuk-grid-column-one-half",
+                                 OpenInNewTab = true
+                             })" />
                 </ul>
             </div>
         </div>
