@@ -1,0 +1,123 @@
+﻿@{
+    Layout = "Layouts/_FullWidthLayout";
+    ViewBag.Title = "How we assure CP solutions";
+    ViewBag.PageName = "CP - How we assure solutions";
+}
+  
+<div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+        <nav class="nhsuk-breadcrumb" aria-label="Breadcrumb">
+            <div class="nhsuk-width-container">
+                <ol class="nhsuk-breadcrumb__list">
+                    <li class="nhsuk-breadcrumb__item">
+                        <a asp-action="@nameof(HomeController.Index)"
+                            asp-controller="@typeof(HomeController).ControllerName()"
+                            class="nhsuk-breadcrumb__link">Home</a>
+                    </li>
+                    <li class="nhsuk-breadcrumb__item">
+                        <a asp-action="@nameof(HomeController.CommunityPharmacy)"
+                            asp-controller="@typeof(HomeController).ControllerName()"
+                            class="nhsuk-breadcrumb__link">Community Pharmacy</a>
+                    </li>
+                </ol>
+            </div>
+        </nav>
+    </div>
+</div>
+
+<div class="nhsuk-width-container app-section__content">    
+    <div class="nhsuk-grid-row">
+        <div class="nhsuk-grid-column-full">
+            <h1 class="nhsuk-heading-xl">How the NHS assures community pharmacy IT solutions</h1>
+            
+            <p class="nhsuk-body-l">The NHS Buying Catalogue lists community pharmacy IT solutions that have been assessed by NHS England and meet both clinical and technical standards.</p>
+
+            <h2 class="nhsuk-heading-l">Benefits of NHS England assurance</h2>
+
+            <p class="nhsuk-body">The NHS assurance model means community pharmacy buyers can:</p>
+
+            <ul class="nhsuk-list nhsuk-list--bullet">
+                <li>have confidence that solutions on the Buying Catalogue meet nationally assessed clinical and technical standards</li>
+                <li>check whether the solution meets their functional business needs</li>
+                <li>understand what NHS assurance covers and what their own assurance responsibilities are</li>
+            </ul>
+
+            <p class="nhsuk-body">It means NHS England can help community pharmacies to provide the best patient care by:</p>
+            
+            <ul class="nhsuk-list nhsuk-list--bullet">
+                <li>reducing burden for buyers</li>
+                <li>providing greater value for money through a risk-based, proportional approach to assurance</li>
+            </ul>
+
+            <h2 class="nhsuk-heading-l">Understanding the NHS England assurance model</h2>
+
+            <p class="nhsuk-body">The NHS England assurance model uses standards, capabilities and epics to assess solutions and check they are safe, interoperable, clinically robust and technically compliant.</p>
+
+            <p class="nhsuk-body">You can use the information from the assurance process to help you assess whether an IT solution meets the needs of your business.</p>
+
+            <h3 class="nhsuk-heading-m">What the assurance model includes</h3>
+
+            <ul class="nhsuk-list nhsuk-list--bullet">
+                <li>
+                    Standards – technical and operating conditions that solutions must meet.  
+                    They cover areas such as information governance or hosting and infrastructure.
+                </li>
+                <li>
+                    Capabilities – high level business needs. These are things a pharmacy needs to do to function. 
+                    For example, referral management and consultation management. Each capability has a list of epics which describes what the capability covers.
+                </li>
+                <li>
+                    Epics – individual high level business requirements. 
+                    These describe in more detail what the solution must do to meet the capability For example, the referral management capability includes epics like 
+                    &quot;view community pharmacy inbound referrals from NHS 111 for patients&quot; and &quot;manually create community pharmacy inbound referrals for patients&quot;
+                </li>
+            </ul>
+
+            <h2 class="nhsuk-heading-l">Assurance for community pharmacy IT solutions</h2>
+
+            <p class="nhsuk-body">The <a class="nhsuk-link nhsuk-link--no-visited-state" href="https://nhse-dsic.atlassian.net/wiki/spaces/DCSDCS/pages/12667027525/Community+Pharmacy+Clinical+Services" target="_blank">community pharmacy clinical services supplementary care standard</a> sets out what systems must do to deliver these clinical services:</p>
+
+            <ul class="nhsuk-list nhsuk-list--bullet">
+                <li>Pharmacy First, including minor illness, urgent medicines and clinical pathways</li>
+                <li>pharmacy contraception</li>
+                <li>pharmacy hypertension case finding</li>
+            </ul>
+
+            <p class="nhsuk-body">The supplementary care standard contains 2 capabilities:</p>
+
+            <ul class="nhsuk-list nhsuk-list--bullet">
+                <li>referral management</li>
+                <li>consultation management</li>
+            </ul>
+
+            <p class="nhsuk-body">Suppliers must also meet the baseline assurance standard, which includes:</p>
+
+            <ul class="nhsuk-list nhsuk-list--bullet">
+                <li>clinical safety</li>
+                <li>business continuity and disaster recovery</li>
+                <li>information governance</li>
+                <li>cyber security requirements</li>
+            </ul>
+
+            <h2 class="nhsuk-heading-l">Doing your own assurance</h2>
+
+            <p class="nhsuk-body">You still need to do your own checks in addition to NHS assurance. This way you can make sure an assured solution fits the needs of your business.</p>
+
+            <p class="nhsuk-body">You should be aware that suppliers with assured solutions listed on the Buying Catalogue may provide other services that aren’t NHS assured.</p>
+
+            <p class="nhsuk-body">Find out more about <a class="nhsuk-link nhsuk-link--no-visited-state" asp-action="@nameof(HomeController.CommunityPharmacyGuidance)" asp-controller="@typeof(HomeController).ControllerName()">things to consider when buying a community pharmacy IT solution</a>.
+            </p>
+
+            <h2 class="nhsuk-heading-l">Further reading</h2>
+
+            <ul class="nhsuk-list nhsuk-list--bullet">
+                <li>
+                    <a class="nhsuk-link nhsuk-link--no-visited-state" target="_blank"
+                       href="https://nhse-dsic.atlassian.net/wiki/spaces/DCSDCS/overview?homepageId=11995152703">
+                        Digital Services for Integrated Care (DSIC) capabilities and standards
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

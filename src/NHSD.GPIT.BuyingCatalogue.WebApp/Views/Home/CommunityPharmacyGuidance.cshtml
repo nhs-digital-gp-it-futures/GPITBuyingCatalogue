@@ -1,0 +1,118 @@
+﻿@{
+    Layout = "Layouts/_FullWidthLayout";
+    ViewBag.Title = "Guidance for CP buyers";
+    ViewBag.PageName = "CP - Guidance for buyers";
+}
+  
+<div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-full">
+        <nav class="nhsuk-breadcrumb" aria-label="Breadcrumb">
+            <div class="nhsuk-width-container">
+                <ol class="nhsuk-breadcrumb__list">
+                    <li class="nhsuk-breadcrumb__item">
+                        <a asp-action="@nameof(HomeController.Index)"
+                           asp-controller="@typeof(HomeController).ControllerName()"
+                           class="nhsuk-breadcrumb__link">Home</a>
+                    </li>
+                    <li class="nhsuk-breadcrumb__item">
+                        <a asp-action="@nameof(HomeController.CommunityPharmacy)"
+                           asp-controller="@typeof(HomeController).ControllerName()"
+                           class="nhsuk-breadcrumb__link">Community Pharmacy</a>
+                    </li>
+                </ol>
+            </div>
+        </nav>
+    </div>
+</div>
+
+<div class="nhsuk-width-container app-section__content">
+    <div class="nhsuk-grid-row">
+        <div class="nhsuk-grid-column-full">
+            <h1 class="nhsuk-heading-xl">Guidance for community pharmacy buyers</h1>
+            
+            <p class="nhsuk-body-l">This guidance gives you an overview of things to consider when you're choosing an IT solution on the NHS Buying Catalogue.</p>
+
+            <p class="nhsuk-body">
+                The Buying Catalogue lists community pharmacy solutions that have been assured by the NHS in accordance with 
+                <a class="nhsuk-link nhsuk-link--no-visited-state" asp-action="@nameof(HomeController.CommunityPharmacyAssurance)" asp-controller="@typeof(HomeController).ControllerName()">NHS England’s assurance model</a>.
+                However, you still need to consider aspects to the buying process that fall outside of the NHS assurance remit.
+            </p>
+
+            <p class="nhsuk-body">This is a guide – it is not a set of instructions and it does not cover everything you may need to consider. It should not be taken as a substitute for professional legal advice.</p>
+
+            <p class="nhsuk-body">Familiarising yourself with these considerations will help with your own understanding, but you may want to seek professional legal advice when reviewing your chosen supplier’s terms and conditions.</p>
+
+            <h2 class="nhsuk-heading-l">Things to consider when buying an IT solution</h2>
+
+            <h3 class="nhsuk-heading-m">Agreement length</h3>
+
+            <p class="nhsuk-body">Consider the duration of the agreement and any tie-in or lock-in terms that mean that you could not exit when you choose to (or not without financial penalty). </p>
+            
+            <h3 class="nhsuk-heading-m">Exit management plans and termination rights</h3>
+
+            <p class="nhsuk-body">Find out the details of any exit management plans and your termination rights, including for:</p>
+
+            <ul class="nhsuk-list nhsuk-list--bullet">
+                <li>service failure</li>
+                <li>dissatisfaction</li>
+                <li>supplier default</li>
+                <li>supplier insolvency</li>
+            </ul>
+
+            <h3 class="nhsuk-heading-m">Overall cost of service</h3>
+
+            <p class="nhsuk-body">Establish the overall cost of the service, including modular (cost per service component) and periodic pricing structures, compared with annual fees.</p>
+
+            <h3 class="nhsuk-heading-m">Payment terms</h3>
+
+            <p class="nhsuk-body">Find out what the payment terms are and if there is any interest applied to late payments.</p>
+
+            <h3 class="nhsuk-heading-m">Data management terms</h3>
+
+            <p class="nhsuk-body">Check the data management terms, including whether:</p>
+
+            <ul class="nhsuk-list nhsuk-list--bullet">
+                <li>the community pharmacy buyer is acting as data controller</li>
+                <li>the supplier acts as a data processor or is also seeking to take on a data controller role</li>
+            </ul>
+
+            <h3 class="nhsuk-heading-m">Warranties, liabilities and insurance cover</h3>
+
+            <p class="nhsuk-body">Check if there are provisions for appropriate warranties for service delivery, and liability and insurance covers if the service is down or fails.</p>
+
+            <h3 class="nhsuk-heading-m">Location</h3>
+
+            <p class="nhsuk-body">Find out what legal entity you are contracting with and if this is a UK based entity that is bound by UK laws.</p>
+
+            <h3 class="nhsuk-heading-m">Subcontractors</h3>
+
+            <p class="nhsuk-body">Find out if there are any subcontractors you’ll have to interact with and if they are openly referenced in the contract terms.</p>
+
+            <h3 class="nhsuk-heading-m">Service management</h3>
+
+            <p class="nhsuk-body">Understand the proposed service management arrangements. Check for:</p>
+
+            <ul class="nhsuk-list nhsuk-list--bullet">
+                <li>defined service support structures that provide appropriate availability and support hours</li>
+                <li>a named account manager for you to contact</li>
+            </ul>
+
+            <h3 class="nhsuk-heading-m">Dispute resolution</h3>
+
+            <p class="nhsuk-body">Check if there is inclusion of a clear process for managing and resolving disputes.</p>
+
+            <h2 class="nhsuk-heading-l">Further reading </h2>
+
+            <ul class="nhsuk-list nhsuk-list--bullet">
+                <li>
+                    <a class="nhsuk-link nhsuk-link--no-visited-state" 
+                       asp-action="@nameof(HomeController.CommunityPharmacyAssurance)" 
+                       asp-controller="@typeof(HomeController).ControllerName()">
+                        How the NHS assures community pharmacy IT solutions
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+</div>
